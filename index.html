@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Wake the river">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@500;800&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#24150df2;--cream:#f8e8c4;--bronze:#c98a35;--s:min(calc((100vw - 4px)/9.7),calc((100dvh - 266px)/11.7),82px)}
+:root{color-scheme:dark;--ink:#24150df2;--cream:#f8e8c4;--bronze:#c98a35;--s:min(calc((100vw - 4px)/9.7),calc((100dvh - 246px)/11.7),82px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:#5d3d22;color:var(--cream);font:500 17px/1.35 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -57,7 +57,6 @@ button.more{display:flex;align-items:center;gap:10px;margin:0 auto 14px;padding:
 .gift{display:flex;gap:4px;justify-content:center;align-items:center;margin:0 0 14px;padding:8px;border:1px solid #8d6434;border-radius:7px;background:#0003;text-align:start;font-size:15.5px;line-height:1.2}.gift img{width:38px;height:38px;flex:none}.gift span{margin-left:6px}
 textarea.share{width:100%;height:84px;resize:none;background:#170d07;color:var(--cream);border:1px solid #8d6434;border-radius:6px;padding:8px;font:500 15px/1.3 "Alegreya Sans",sans-serif;user-select:text;-webkit-user-select:text;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){#map,.nd.now{animation:none}}
-#bMenu{margin-right:auto}
 .bar.hud{display:grid;grid-template-columns:1fr 1.25fr auto auto;gap:5px 7px;padding-bottom:9px}.hud button{padding-inline:11px}.bar .prog{grid-column:1/-1;margin-right:14px!important;height:13px;margin:3px 0 1px;position:relative;border-radius:8px;background:#120904;border:1px solid #8d6434;box-shadow:inset 0 2px 4px #000}
 #pf{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:linear-gradient(#a8f6f6,#2bb9cc 45%,#14839c);box-shadow:0 0 9px #3fd3e4a0}
 .prog svg{position:absolute;top:50%;width:27px;height:27px;margin:-15px 0 0 -13.5px;overflow:visible}.prog path{fill:#4d3320;stroke:#c98a35;stroke-width:3.5;stroke-linejoin:round}.prog svg.on path{fill:#ffcf3f;stroke:#7a4308}.prog svg.on{filter:drop-shadow(0 0 5px #ffc53a)}
@@ -80,25 +79,87 @@ textarea.code{height:auto;width:100%;box-sizing:border-box;font:700 18px/1.5 ui-
 #load{position:absolute;inset:0;z-index:12;background:#24150d;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .5s;text-align:center}
 #load i{display:block;width:210px;height:8px;border:1px solid var(--bronze);border-radius:9px;overflow:hidden}#load i::after{content:"";display:block;height:100%;width:var(--p,4%);background:#f4d592;transition:width .2s}
 @media(prefers-reduced-motion:reduce){.wet{transition:none}}
+/* Buttons and panels are 3D renders, stretched from nine slices. Green is the main action, gold the next, wood the rest. */
+button{--b:url(img/ui/gold.webp);position:relative;isolation:isolate;background:none;border:0;box-shadow:none;border-radius:16px;min-height:50px;padding:8px 20px;font-weight:900;font-size:17px;color:#3a1c05;text-shadow:0 1px 0 #ffeebb90;filter:drop-shadow(0 3px 3px #0008);transition:filter .12s,translate .12s}
+button::before{content:"";position:absolute;inset:0;z-index:-1;border:17px solid transparent;border-image:var(--b) 58 fill/17px stretch}
+button.q{--b:url(img/ui/wood.webp);background:none;color:#ffe9bd;text-shadow:0 2px 2px #000a}
+button.go{--b:url(img/ui/green.webp);color:#fff;text-shadow:0 2px 0 #05401f,0 0 8px #05401f}
+button:active{transform:none;translate:0 2px;filter:drop-shadow(0 1px 1px #0008) brightness(.92)}
+@media(hover:hover){button:not(:disabled):hover{filter:drop-shadow(0 3px 3px #0008) brightness(1.1)}}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round;display:block;filter:drop-shadow(0 2px 1px #0009)}
+button.rd{--b:url(img/ui/rwood.webp);width:50px;height:50px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;color:#ffe9bd;flex:none}
+button.rd::before{border:0;border-image:none;background:var(--b) center/100% 100%}
+.bar,.card{background:none;border:0;border-radius:16px;box-shadow:none;position:relative;isolation:isolate;filter:drop-shadow(0 5px 8px #0009)}
+.bar::before,.card::before{content:"";position:absolute;inset:0;z-index:-1;border:22px solid transparent;border-image:url(img/ui/panel.webp) 62 fill/22px stretch}
+.card{padding:30px 26px 28px}.card::before{border-width:30px;border-image-width:30px}.card h2{font-size:31px;color:#ffe3a0;text-shadow:0 2px 0 #7a4312,0 4px 8px #000a}
+.card .row{gap:10px}.card .list{display:grid;gap:9px;margin-top:6px}.card .list button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;min-height:56px}.list .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.list .two button{font-size:16px;padding-inline:8px}.card .ic{flex:none}@media(max-width:350px){.card .list .two button{font-size:14px;gap:6px}.card .list .two .ic{width:22px}}
+.stars svg{width:70px;height:70px;margin:0 1px}.stars svg:nth-child(2){width:86px;height:86px}.card .stars{display:flex;align-items:end;justify-content:center;margin-bottom:6px}
+.gift{border-color:#b98645;background:#0004;border-radius:10px}
+/* play screen */
+.mid{gap:5px}.bar.hud{display:flex;gap:9px;padding:9px 18px 9px 11px;align-items:center}
+.mv{text-align:center;width:62px;flex:none;margin:0!important}.mv b{display:block!important;margin:0!important;font-size:35px!important;line-height:.95;color:#ffe3a0;text-shadow:0 2px 0 #7a4312}.mv span{font-size:15px}.bar .low{color:#ff8a66}
+.bar .sc{flex:1;margin:0}.ln{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px!important;gap:8px}.ln span{white-space:nowrap}.ln b{font-size:21px;margin:0}
+button.lk{min-height:30px;padding:2px 13px;font-size:15px;--b:url(img/ui/wood.webp);color:#ffe9bd;text-shadow:0 2px 2px #000a}button.lk::before{border-width:12px;border-image-width:12px}button.lk::after{content:"";position:absolute;inset:-9px -4px}
+.bar .prog{margin:5px 3px 3px 0!important;height:16px}
+#tip{flex:none;width:calc(var(--s)*9.4);max-width:calc(100vw - 20px);min-width:min(320px,calc(100vw - 20px));min-height:44px;display:grid;place-content:center;text-align:center;font-size:16.5px;line-height:1.2;text-wrap:balance;background:#1d0f07d9;border-radius:12px;padding:4px 14px;box-shadow:0 0 0 1.500px #a8743a}
+.tray{display:flex;justify-content:center;gap:26px;padding:5px 0 2px}.tray .aid{width:62px;height:62px;padding:0}.tray .aid img{width:48px;height:48px;filter:drop-shadow(0 2px 2px #000a)}.tray .ic{width:33px;height:33px;color:#ffe08a}
+.aid i{right:-5px;top:-3px;min-width:24px;height:24px;border-radius:12px;font-size:15.500px;line-height:21px;text-shadow:none}.aid.none img{filter:grayscale(.7)}
+.aid.aim{--b:url(img/ui/rgreen.webp);background:none;box-shadow:0 0 0 3px #fff,0 0 20px 6px #6dffa6;border-radius:50%}
+button.more{--b:url(img/ui/green.webp);color:#fff;text-shadow:0 2px 0 #05401f;box-shadow:none;font-size:21px;padding:10px 26px 10px 16px}
+/* menu */
+.mcol{justify-content:flex-start;padding-top:max(14px,2dvh);max-width:460px}.mtop{display:flex;justify-content:flex-end;gap:10px}.mtop #mRules{margin-right:auto}.logo{margin-top:clamp(6px,3dvh,40px)}.mbtn{margin-top:auto;padding-top:18px}
+.mbtn #mPlay{font-size:clamp(25px,7.500vw,32px);min-height:78px;box-shadow:none;}#mPlay::before{animation:breathe 2.6s infinite ease-in-out;border-width:22px;border-image-width:22px}@keyframes breathe{50%{filter:brightness(1.18)}}
+.mbtn .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tiles .tile{--b:url(img/ui/wood.webp);display:flex;flex-direction:column;align-items:center;gap:1px;padding:11px 4px 10px;min-height:128px;color:#ffe9bd;text-shadow:0 2px 2px #000a;white-space:normal;font-size:15px;line-height:1.1}
+.tile img,.mapic{width:58px;height:58px;margin-bottom:4px;filter:drop-shadow(0 3px 3px #0009)}.mapic{border-radius:50%;background:url(img/map-green.jpg) 50% 7%/320%;box-shadow:0 0 0 3px #d9a441,0 0 0 4px #5f3510}.tile small{font:500 14px/1.15 "Alegreya Sans",sans-serif;color:#f1d9ab}
+.tile i{position:absolute;right:-3px;top:-6px;min-width:28px;height:28px;border-radius:14px;background:#e5412b;border:2px solid #ffe3a0;color:#fff;font:800 17px/24px "Alegreya Sans",sans-serif;text-shadow:none;animation:beat 1.3s infinite ease-in-out}
+#mStat{margin:0;font-size:17.5px;font-weight:800;min-height:0}#mStat:empty{display:none}.mbtn .stock{display:flex;justify-content:center;gap:16px;font:800 17px "Alegreya Sans",sans-serif;text-shadow:0 1px 4px #000}.stock span{display:flex;align-items:center;gap:4px}.stock img{width:32px;height:32px}
+@media(max-height:660px){.logo h1{font-size:44px}.logo p{display:none}.tiles .tile{min-height:106px;padding-block:8px}.tile img,.mapic{width:44px;height:44px}.mbtn #mPlay{min-height:64px}}
+/* wheel */
+#lucky{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2dvh,18px);padding:12px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 48%,#8a4f1ee0,#2a1508f5 62%,#140904),url(img/sand-near.jpg) center/cover}
+#lucky h2{margin:0;font-size:clamp(34px,10vw,48px);line-height:1;color:#ffe3a0;text-shadow:0 2px 0 #a8641c,0 4px 0 #5f3510,0 8px 18px #000c}#lucky p{margin:0;font-size:18px;min-height:1.35em}#wX{position:absolute;top:12px;right:12px}
+.wbox{position:relative;width:min(92vw,440px,calc(100dvh - 265px));aspect-ratio:1;flex:none;margin-top:14px;filter:drop-shadow(0 12px 18px #000a)}.wbox::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(#ffcf6a66,#ffb03000 68%)}
+#wRot{position:absolute;inset:0}#wRot>img{width:100%;height:100%;display:block}#wPt{position:absolute;left:50%;top:-6%;width:12%;margin-left:-6%;transform-origin:50% 25%;filter:drop-shadow(0 4px 4px #000a)}
+#wIc div{position:absolute;left:50%;top:50%;width:24%;margin-left:-12%;height:33.500%;margin-top:-33.500%;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;font:800 clamp(12px,3.500vw,15.500px)/1 "Alegreya Sans",sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 3px #000}#wIc img{width:54%;margin-bottom:2px;filter:drop-shadow(0 3px 3px #0009)}
+#lucky .go{font-size:25px;min-height:68px;min-width:230px}#lucky .go:disabled{opacity:1;--b:url(img/ui/wood.webp);color:#e8cf9f;text-shadow:0 2px 2px #000a;font-size:19px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.prize{width:112px;height:112px;margin:2px auto 6px;display:block;filter:drop-shadow(0 6px 8px #000a) drop-shadow(0 0 16px #ffcf5a)}
+/* map */
+.mbar{padding-block:8px}.mbar button:not(.rd){padding:6px 16px;font-size:15px;min-height:46px}.mbar .rd{width:46px;height:46px}.tabs button{padding:7px 8px;min-height:52px;font-size:15px}
+.nd,.nd.hard:not(:disabled):not(.now),.nd.now,.nd:disabled,.nd.hard:disabled{border:0;box-shadow:none;background:none;width:50px;height:50px;margin:-25px 0 0 -25px;padding:0;font-size:17px;text-shadow:0 1px 0 #ffeebb90;color:#3a1c05}
+.nd{--b:url(img/ui/rgold.webp)}.nd::before{border:0;border-image:none;background:var(--b) center/100% 100%}.nd.hard{--b:url(img/ui/rred.webp)}.nd.hard:not(:disabled){color:#fff;text-shadow:0 1px 3px #400}.nd.hard small{color:#ffe08a}.nd small{color:#7a2d00;margin-top:0}
+.nd:disabled{--b:url(img/ui/rwood.webp);color:#f1d9ab;text-shadow:0 1px 2px #000;filter:drop-shadow(0 2px 2px #0008) saturate(.75)}.nd.hard:disabled{color:#ff9d7a}.nd.now,.nd.now.hard{--b:url(img/ui/rgreen.webp);color:#fff;width:62px;height:62px;margin:-31px 0 0 -31px;font-size:22px;filter:drop-shadow(0 0 10px #ffe27a) drop-shadow(0 0 4px #fff)}
+@media(prefers-reduced-motion:reduce){#mPlay::before,.tile i{animation:none}}
+/* a phone held sideways: score, board and helpers side by side */
+@media(max-height:520px) and (min-aspect-ratio:3/2){:root{--s:calc((100dvh - 14px)/11.700)}main{min-height:0}
+.mid{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto auto 1fr;width:100%;column-gap:18px;padding:0 10px;place-items:center}.mid>*{min-width:0}.mid .hud{grid-area:1/1/5/2;width:min(100%,250px);margin:0;flex-wrap:wrap;padding:14px 18px;justify-content:center}.hud .sc{flex:1 0 100%}.ln{flex-wrap:wrap;justify-content:center}.mid .box{grid-area:1/2/5/3}.mid #tip{grid-area:2/3;width:100%;max-width:250px;min-width:0;font-size:15px}.mid .tray{grid-area:3/3;gap:7px;margin-top:10px}.tray .aid{width:50px;height:50px}.aid i{right:-2px}#wIc div{font-size:0;height:36%;margin-top:-36%}#wIc img{width:66%}.tray .aid img{width:40px;height:40px}
+.mcol{display:grid;grid-template-columns:1fr 1fr;max-width:820px;column-gap:22px;align-content:center;align-items:center;padding-block:10px}.mtop{grid-area:1/1;margin:0}.mcol .logo{grid-area:2/1;margin:0}.mbtn{grid-area:1/2/3/3;margin:0;padding:0}.mcol .logo h1{font-size:46px}
+#lucky{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:44px;place-content:center;justify-items:center}#lucky .wbox{grid-area:1/1/6/2;width:min(46vw,calc(100dvh - 50px))}#lucky h2{grid-area:2/2}#wTip{grid-area:3/2}#wGo{grid-area:4/2}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-again" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 5 3 7.5v12L9 17l6 2.500 6-2.500V5l-6 2.500zM9 5v12M15 7.500v12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 5v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/></symbol><symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7M6.500 10v9h11v-9M10.500 19v-5h3v5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M8 15.500a4 4 0 1 1 3.500-5.900L20.500 9.600v3.200h-2.200v2.400h-3v-2.400h-3.600A4 4 0 0 1 8 15.500zM7.500 11.500h.1"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.500 17.500h5M10.500 20.500h3M9.500 17.500c0-2.200-3-3.400-3-7a5.500 5.500 0 0 1 11 0c0 3.600-3 4.800-3 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
 <main id="main">
 <div id="load"><h2 style="margin:0;color:#f4d592">Opening the temple</h2><i id="lb"></i></div>
 <img id="back" src="img/sand-far.jpg" alt="">
-<header><button class="q" id="bMenu">Menu</button><button class="q" id="bLv" aria-label="Map">Map</button><button class="q" id="bHelp">Rules</button><button class="q" id="bSnd">Sound</button></header>
 <div class="mid">
-<div class="bar hud"><div><b id="moves">0</b><span id="ml">moves</span></div><div><b id="score">0</b>points</div><button class="q" id="bRe">Restart</button><button id="bHint">Hint</button><div class="prog" id="prog" role="img" aria-label="No stars yet"><i id="pf"></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/></svg></div></div>
+<div class="bar hud"><button class="rd" id="bMenu" aria-label="Pause"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="mv"><b id="moves">0</b><span id="ml">moves</span></div>
+<div class="sc"><div class="ln"><button class="lk" id="bLv" aria-label="Map">Map</button><span><b id="score">0</b> points</span></div><div class="prog" id="prog" role="img" aria-label="No stars yet"><i id="pf"></i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/></svg></div></div></div>
 <div class="box" id="box">
 <img class="wall far" src="img/sand-far.jpg" alt=""><img class="wall near" src="img/sand-near.jpg" alt=""><img class="wall far wet" id="gf" alt=""><img class="wall near wet" id="gn" alt="">
 <canvas id="cv" tabindex="0" role="application" aria-label="Temple floor. Arrow keys move the marker, space picks up a gem, then an arrow swaps it."></canvas><canvas id="sp" aria-hidden="true"></canvas><div id="ch" aria-hidden="true" hidden></div></div>
-<div class="bar foot"><button class="q aid" id="b_ham"><img alt=""><i>0</i></button><p id="tip" role="status"></p><button class="q aid" id="b_buc"><img alt=""><i>0</i></button></div>
+<p id="tip" role="status"></p>
+<div class="tray"><button class="rd aid" id="b_ham"><img alt=""><i>0</i></button><button class="rd aid" id="bHint" aria-label="Hint"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></button><button class="rd aid" id="b_buc"><img alt=""><i>0</i></button></div>
 </div>
-<section id="map" aria-label="Map of the river" hidden><div class="mbar"><div><b id="mCount"></b><span id="mSub"></span></div><button id="mDay">Daily puzzle</button><button class="q" id="mX">Close</button></div><div class="tabs" id="mT"></div>
+<section id="map" aria-label="Map of the river" hidden><div class="mbar"><div><b id="mCount"></b><span id="mSub"></span></div><button id="mDay">Daily puzzle</button><button class="rd" id="mX" aria-label="Close the map"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="tabs" id="mT"></div>
 <div id="mScroll"><div id="mBox"><canvas id="mc" aria-hidden="true"></canvas><div id="mN"></div></div></div></section>
 <section id="menu" aria-label="Main menu" hidden><canvas id="mm" aria-hidden="true"></canvas><div class="mcol">
+<div class="mtop"><button class="rd" id="mRules" aria-label="Rules"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></button><button class="rd" id="mBack" aria-label="Backup code"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></button><button class="rd" id="mSnd" aria-label="Sound"><svg class="ic" aria-hidden="true"><use href="#i-on"/></svg></button></div>
 <div class="logo"><h1>Wake the river</h1><p>Crush gems. Free the water. Bring the ruins back to life.</p></div>
-<div class="mbtn"><button id="mPlay">Play</button><button class="q" id="mDaily">Daily puzzle</button><button class="q" id="mMap">River map</button><div><button class="q" id="mRules">Rules</button><button class="q" id="mSnd">Sound</button><button class="q" id="mBack">Backup</button></div><p id="mStat"></p></div></div></section>
+<div class="mbtn"><p id="mStat"></p><button class="go" id="mPlay">Play</button>
+<div class="tiles"><button class="tile" id="mDaily"><img id="tDay" alt=""><span>Daily puzzle</span><small id="sDay"></small></button><button class="tile" id="mWheel"><img src="img/ui/wheel.webp" alt=""><span>Lucky wheel</span><small id="sWheel"></small><i id="nWheel" hidden></i></button><button class="tile" id="mMap"><b class="mapic"></b><span>River map</span><small id="sMap"></small></button></div>
+<div class="stock" id="stock"></div></div></div></section>
+<section id="lucky" aria-label="Lucky wheel" hidden><button class="rd" id="wX" aria-label="Close the wheel"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><h2>Lucky wheel</h2><p id="wTip"></p>
+<div class="wbox"><div id="wRot"><img src="img/ui/wheel.webp" alt=""><div id="wIc"></div></div><img id="wPt" src="img/ui/point.webp" alt=""></div>
+<button class="go" id="wGo">Spin</button><p class="sr" id="wSay" role="status"></p></section>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
 <div id="ov" hidden><div class="card" id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 </main>
@@ -251,7 +312,7 @@ function need(s){
 function best(s){const keep=dice.seed;let r=null,v=-1e9;for(const[a,b]of legal(s))for(const[x,y]of[[a,b]]){const t={...s,b:s.b.slice(),g:s.g.slice(),dug:s.dug.slice(),wet:s.wet.slice()};play(t,x,y,true);const w=-need(t)*100+(t.score-s.score)/20+t.g.filter(p=>p&&p.s).length*12+roll()*.5;if(w>v){v=w;r=[x,y]}}dice.seed=keep;return r}
 // Gifts for a win streak: special gems placed on the opening board.
 const GIFT=[[],['h'],['h','w'],['v','w','b']];
-function gift(s,n){const q=s.g.map((p,i)=>i).filter(i=>s.g[i]&&!s.g[i].s&&(i/W|0)>0);GIFT[Math.min(3,n)].forEach(k=>{const i=q.splice(rnd(q.length),1)[0];s.g[i]=gem(k==='b'?-1:s.g[i].k,k)})}
+function gift(s,L){const q=s.g.map((p,i)=>i).filter(i=>s.g[i]&&!s.g[i].s&&(i/W|0)>0);(Array.isArray(L)?L:GIFT[Math.min(3,L)]).forEach(k=>{if(!q.length)return;const i=q.splice(rnd(q.length),1)[0];s.g[i]=gem(k==='b'?-1:s.g[i].k,k)})}
 // The daily puzzle: a flipped temple map with extra traps, the same for everyone on that date.
 // A bot has to beat the exact board before it is used, so it can always be won.
 const FLIP={'<':'>','>':'<',L:'J',J:'L',r:'7',7:'r'};
@@ -400,6 +461,7 @@ function Sound(ac,out){
     surge(){hit(300,70,.42,.5,{bright:3200,wet:.6});hiss('bandpass',500,.42,.95,{a:.09,to:2600,q:.5,wet:.8});hiss('lowpass',900,.3,1.1,{a:.05,to:260,wet:.6});for(let i=0;i<9;i++){const f=R(380,900);tone(f,.07,.09,{to:f*1.7,at:.1+i*.06,wet:.5})}},
     ham(){hiss('highpass',2200,.36,.04,{a:.001,wet:.5});hit(480,85,.55,.34,{bright:4600,wet:.6});tone(1240,.06,.3,{wet:.8});crumble(12,600,2800,.16,.4)},
     pour(){hiss('bandpass',800,.24,.6,{a:.08,to:1900,q:.7,wet:.5});for(let i=0;i<8;i++){const f=R(420,1000);tone(f,.09,.08,{to:f*1.8,at:i*.06,wet:.5})}},
+    tick(v){tone(1250+v*500,.13,.035,{to:700,wet:.15,type:'triangle'});hiss('bandpass',3200,.12,.02,{q:2,wet:.1})},
     pot(){[1900,2570,3300,4100].forEach(f=>tone(f*R(.94,1.06),.055,R(.07,.16),{at:R(0,.06)}));crumble(7,1800,4600,.17,.16)},
     stone(){hit(300,90,.32,.22,{bright:2400,wet:.5});hiss('bandpass',1500,.3,.08,{a:.001,q:.7,wet:.6});crumble(14,600,2600,.16,.55)},
     steam(){hiss('highpass',2600,.2,.75,{a:.03,to:5200,wet:.5});hiss('bandpass',900,.16,.35,{to:2400,q:.7});crumble(7,2200,5200,.06,.3)},
@@ -424,7 +486,7 @@ const flow=()=>river&&river(save.sound?.016+Math.min(40,water.size)*.0011:.0001)
 addEventListener('pointerdown',()=>{wake();ac&&ac.state!=='running'&&ac.resume()});addEventListener('keydown',()=>{wake();ac&&ac.state!=='running'&&ac.resume()});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
-let save={open:0,stars:{},sound:true,streak:0,day:null,help:null,paid:0,hamDay:null};try{Object.assign(save,JSON.parse(localStorage.getItem('wakeriver2')||'{}'))}catch(e){}
+let save={open:0,stars:{},sound:true,streak:0,day:null,help:null,paid:0,hamDay:null,spin:null,boost:[]};try{Object.assign(save,JSON.parse(localStorage.getItem('wakeriver2')||'{}'))}catch(e){}
 if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++; // new levels were added after the last one was beaten
 const store=()=>{try{localStorage.setItem('wakeriver2',JSON.stringify(save))}catch(e){}};
 // Helpers: sc second chance, ham hammer, buc bucket. Everyone starts with one of each and earns more by playing.
@@ -433,6 +495,7 @@ const give=(k,x=1)=>save.help[k]=Math.min(HMAX,save.help[k]+x);
 // One second chance for every ten stars. save.paid counts the tens already rewarded.
 const pay=()=>{const x=Math.floor(sum()/10)-(save.paid||0);if(x<=0)return 0;save.paid+=x;give('sc',x);return x};
 if(!save.help){save.help={sc:1,ham:1,buc:1};save.paid=0;for(const i in save.stars)if(HARD(+i))give('buc');pay();store()}
+let boosted=false;const spend=()=>{if(boosted){boosted=false;save.boost=[];store()}};
 let day=null,made=0,longest=0; // day: the date when playing the daily puzzle
 let n=0,L,S,busy=false,run=0,s=40,dpr=1,cur=40,key=false,sel=-1,hintC=[],hintT=0,idle;
 // Game time. It runs slower for a moment when something big happens.
@@ -596,9 +659,11 @@ function begin(i,st,d){
   run++;busy=false;day=d||null;n=Math.min(i,LEVELS.length-1);L=day?(daySet[day]??=daily(day,LEVELS)):LEVELS[n];$('map').hidden=true;$('menu').hidden=true;
   if(!st){made=0;longest=0;dice.seed=day?L.seed:null}
   let gifts=0;if(st)S=st;else{S=fresh(L);waterRun(S,()=>{});if(fresh1()&&save.streak>0){gifts=Math.min(3,save.streak);gift(S,gifts)}}
+  // Prizes from the wheel wait for the next level, and are used up by its first move.
+  boosted=!st&&!day&&save.boost.length>0;if(boosted){gift(S,save.boost.filter(k=>k!=='m'));S.moves+=3*save.boost.filter(k=>k==='m').length}
   fly=tool=aim=null;sel=-1;hintT=0;dying=[];shards=[];sparks=[];pops=[];flowers=[];petals=[];heat=heatTo=0;shown=0;turning.clear();grown.clear();mist=[];$('ch').hidden=true;rate=1;slowEnd=0;$('main').classList.remove('green');$('ov').hidden=true;$('bLv').textContent=day?'Daily':'Level '+(n+1);$('bLv').setAttribute('aria-label',(day?'Daily puzzle':'Level '+(n+1))+', open the map');$('sp').style.left=(L.map.indexOf('S')+.5)/W*100+'%';
   V={b:S.b.slice(),g:S.g.slice(),dug:S.dug.slice()};pos.clear();S.g.forEach((p,i)=>{if(p&&!st)p.enter=H-(i/W|0)+1});place(S.g,650,!st);
-  water=new Map();S.wet.forEach((w,i)=>w&&water.set(i,{t:0,from:i-W}));shown=S.score;lit=starsAt(shown);hud();starBar(true);tip(day?`Daily puzzle for ${nice(day)}. Everyone gets this same board.`:gifts?`Win streak of ${save.streak}! You start with ${['','a striped gem','a striped and a boxed gem','a striped, a boxed and a rainbow gem'][gifts]}.`:TIPS[n]||BASIC);aids();nudge();
+  water=new Map();S.wet.forEach((w,i)=>w&&water.set(i,{t:0,from:i-W}));shown=S.score;lit=starsAt(shown);hud();starBar(true);tip(day?`Daily puzzle for ${nice(day)}. Everyone gets this same board.`:boosted?`From the lucky wheel: ${boostText()}.`:gifts?`Win streak of ${save.streak}! You start with ${['','a striped gem','a striped and a boxed gem','a striped, a boxed and a rainbow gem'][gifts]}.`:TIPS[n]||BASIC);aids();nudge();
   if(won(S))win();else if(S.moves<=0)lose();
 }
 const AID={ham:['Hammer','Tap any tile to crush it.','Solve the daily puzzle to earn a hammer.'],buc:['Bucket','Tap a dark, dry hollow to pour water there.','Beat a hard level, like 5, 9, 15 or 19, to earn a bucket.']};
@@ -609,7 +674,7 @@ function setAim(k){
   aids();if(!aim)nudge()}
 async function useAid(i){
   const k=aim;if(busy||!k)return;if(!canAid(S,k,i))return tip(k==='ham'?'The hammer can’t break that.':'Pick a dark hollow that has no water yet.');
-  aim=null;busy=true;made++;save.help[k]--;store();aids();clearTimeout(idle);const my=run,F=aid(S,k,i);longest=Math.max(longest,...F.map(f=>f.links||0));tip(TIPS[n]||BASIC);
+  aim=null;busy=true;made++;spend();save.help[k]--;store();aids();clearTimeout(idle);const my=run,F=aid(S,k,i);longest=Math.max(longest,...F.map(f=>f.links||0));tip(TIPS[n]||BASIC);
   if(await show(F,my))after()}
 // After a swap or a helper: won, lost or carry on.
 function after(){busy=false;hud();if(won(S))win();else if(S.moves<=0)lose();else nudge()}
@@ -653,7 +718,7 @@ async function show(F,my){
 async function go(a,b){
   if(busy||aim||!$('ov').hidden||S.moves<=0)return;sel=-1;hintT=0;clearTimeout(idle);
   if(!S.g[a]||!S.g[b])return nudge();
-  busy=true;const my=run,old=S.g,F=play(S,a,b);if(F){made++;longest=Math.max(longest,...F.map(f=>f.links||0))}
+  busy=true;const my=run,old=S.g,F=play(S,a,b);if(F){made++;spend();longest=Math.max(longest,...F.map(f=>f.links||0))}
   if(!F){V.g=swap(old,a,b);place(V.g,120);play1('no');await wait(140);if(my!==run)return;V.g=old;place(old,120);await wait(120);if(my===run){busy=false;nudge()}return}
   if(await show(F,my))after();
 }
@@ -662,7 +727,7 @@ const gap=()=>Math.max(0,...S.b.map((c,i)=>c==='D'&&!S.wet[i]?Math.min(...S.wet.
 let kept=0;
 function lose(){
   play1('lose');const d=gap(),had=fresh1()?save.streak:0,can=!day&&!S.chance&&save.help.sc>0;kept=had;if(had){save.streak=0;store()}
-  card(`<h2>Out of moves</h2><p>${d>0?`The water stopped ${d} ${d===1?'tile':'tiles'} from the plant.`:'The plant is still dry.'} You scored ${S.score}.${had>1?(can?` Play on to keep your streak of ${had}.`:` Your streak of ${had} ends here.`):''}</p>${can?`<button class="more" data-more><img src="${icon('hour')}" alt=""><span>Second chance<small>+3 moves, ${save.help.sc} left</small></span></button>`:''}<div class="row"><button ${can?'class="q"':''} data-n="${n}">Try again</button><button class="q" data-map>Map</button></div>${!can&&!day&&!S.chance?'<p class="hintp">Every 10 stars earns a second chance: 3 more moves.</p>':''}`)}
+  card(`<h2>Out of moves</h2><p>${d>0?`The water stopped ${d} ${d===1?'tile':'tiles'} from the plant.`:'The plant is still dry.'} You scored ${S.score}.${had>1?(can?` Play on to keep your streak of ${had}.`:` Your streak of ${had} ends here.`):''}</p>${can?`<button class="more" data-more><img src="${icon('hour')}" alt=""><span>Second chance<small>+3 moves, ${save.help.sc} left</small></span></button>`:''}<div class="row"><button class="${can?'q':'go'}" data-n="${n}">Try again</button><button class="q" data-map>Map</button></div>${!can&&!day&&!S.chance?'<p class="hintp">Every 10 stars earns a second chance: 3 more moves.</p>':''}`)}
 function more(){save.help.sc--;save.streak=Math.max(save.streak,kept);store();S.chance=true;S.moves+=3;$('ov').hidden=true;busy=false;play1('bonus');pop(40,'+3 moves',.72,1200);if(!calm)$('moves').animate([{scale:1.9,color:'#ffe08a'},{scale:1}],{duration:600});hud();tip('Three more moves. Make them count!');nudge();cv.focus({preventScroll:true})}
 // Winning: light sweeps out from the plant, flowers open across the stones, petals drift over the page.
 let petals=[];
@@ -692,7 +757,7 @@ async function win(){
   await wait(1500);if(my!==run)return;
   if(left){pop(40,'River bonus!',.85,1200);play1('cheer',2);await wait(700);if(my!==run||!await show(bonus,my))return}
   hud();await wait(500);if(my!==run)return;busy=false;if(day)return dayDone(left);const end=n===LEVELS.length-1;
-  card(`<h2>${end?'Both rivers are awake!':n===39&&first?'The river is awake!':'It’s blooming!'}</h2><div class="stars">${[1,2,3].map(i=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="${i<=st?'#f6c445':'#4d3320'}"/></svg>`).join('')}</div><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare.${n===39&&first?' A new river waits in the red canyon.':''}</p>${first&&!end?`<div class="gift">${GIFTS[Math.min(3,save.streak)]()}<span><b>Win streak ${save.streak}</b><br>Your next level starts with ${save.streak>1?'these':'this'}.</span></div>`:''}${earned(got)}<div class="row">${end?'<button data-map>See the river</button>':`<button data-n="${n+1}" ${first?'data-go':''}>Next level</button>`}<button class="q" data-n="${n}">Play again</button></div>`);
+  card(`<h2>${end?'Both rivers are awake!':n===39&&first?'The river is awake!':'It’s blooming!'}</h2><div class="stars">${[1,2,3].map(i=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="${i<=st?'#f6c445':'#4d3320'}"/></svg>`).join('')}</div><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare.${n===39&&first?' A new river waits in the red canyon.':''}</p>${first&&!end?`<div class="gift">${GIFTS[Math.min(3,save.streak)]()}<span><b>Win streak ${save.streak}</b><br>Your next level starts with ${save.streak>1?'these':'this'}.</span></div>`:''}${earned(got)}<div class="row">${end?'<button class="go" data-map>See the river</button>':`<button class="go" data-n="${n+1}" ${first?'data-go':''}>Next level</button>`}<button class="q" data-n="${n}">Play again</button></div>`);
   const c=$('card').querySelectorAll('.stars svg');[...c].forEach((e,i)=>{if(i<st){if(!calm)e.animate([{scale:0,opacity:0},{scale:1.35,opacity:1,offset:.6},{scale:1,opacity:1}],{duration:380,delay:i*230,fill:'backwards',easing:'ease-out'});setTimeout(()=>{if(my!==run||$('ov').hidden)return;play1('star',i);if(calm)return;const q=e.getBoundingClientRect(),o=$('main').getBoundingClientRect();for(let k=0;k<20;k++){const a=Math.random()*6.28,v=120+Math.random()*300;stars.push({x:q.x-o.x+q.width/2,y:q.y-o.y+q.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:k%3?'#ffd65a':'#fff',t:clk()})}},i*230+150)}});
 }
 const earned=g=>g.length?`<div class="gift">${g.map(k=>`<img src="${icon(k)}" alt="">`).join('')}<span><b>You earned</b><br>${g.map(k=>({buc:'a bucket',ham:'a hammer',hour:'a second chance'})[k]).join(' and ')}</span></div>`:'';
@@ -706,6 +771,36 @@ Longest chain ×${b.chain}</textarea><div class="row"><button data-copy>Copy res
 }
 async function copy(b){const t=$('card').querySelector('.share');t.focus();t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}b.textContent=ok?'Copied':'Press copy on the text'}
 const goDay=()=>{const t=today();$('mDay').textContent='Preparing…';setTimeout(()=>{begin(save.open,null,t);$('mDay').textContent='Daily puzzle'},30)};
+// ----- lucky wheel: two free spins a day, eight equal slices, and every slice wins
+const WHEEL=[
+  {n:'Hammer',t:'a hammer',ic:['ham'],f:()=>give('ham')},
+  {n:'+3 moves',t:'3 extra moves',ic:'+3',b:'m'},
+  {n:'Bucket',t:'a bucket',ic:['buc'],f:()=>give('buc')},
+  {n:'Rainbow',t:'a rainbow gem',ic:['prism'],b:'b'},
+  {n:'Chance',t:'a second chance',ic:['hour'],f:()=>give('sc')},
+  {n:'Striped ×2',t:'two striped gems',ic:['g0','barh'],b:'hv'},
+  {n:'Boxed',t:'a boxed gem',ic:['g3','boxed'],b:'w'},
+  {n:'Treasure',t:'a hammer, a bucket and a second chance',ic:'all',f:()=>['ham','buc','sc'].forEach(k=>give(k))}];
+const spinsLeft=()=>save.spin?.d===today()?Math.max(0,2-save.spin.n):2;
+const boostText=()=>{const c={};save.boost.forEach(k=>c[k]=(c[k]||0)+1);const o=[],q=(k,a,b)=>c[k]&&o.push(c[k]>1?c[k]+' '+b:a);if(c.m)o.push(3*c.m+' extra moves');q('b','a rainbow gem','rainbow gems');q('w','a boxed gem','boxed gems');const st=(c.h||0)+(c.v||0);if(st)o.push(st+' striped gems');return o.join(o.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')};
+function prizeIcon(p){
+  if(Array.isArray(p.ic))return icon(...p.ic);const c=document.createElement('canvas');c.width=c.height=120;const g=c.getContext('2d');
+  if(p.ic==='all'){spr(g,'ham',-2,2,72);spr(g,'buc',50,0,70);spr(g,'hour',26,44,70)}else{g.font='900 74px Cinzel,serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=13;g.strokeStyle='#5a2a05';g.strokeText(p.ic,60,64);const q=g.createLinearGradient(0,24,0,100);q.addColorStop(0,'#fffbe0');q.addColorStop(.6,'#ffd257');q.addColorStop(1,'#e9921f');g.fillStyle=q;g.fillText(p.ic,60,64)}
+  return c.toDataURL()}
+let turnA=0,spinning=false;
+function wheelFill(msg){const k=spinsLeft();$('wGo').disabled=!k||spinning;$('wGo').textContent=k?'Spin':'Come back tomorrow';$('wTip').textContent=msg||(k?k===1?'1 free spin left today. Every slice wins.':'2 free spins today. Every slice wins.':'You’ve used both of today’s spins.')}
+function openWheel(){$('lucky').hidden=false;if(!$('wIc').childElementCount)$('wIc').innerHTML=WHEEL.map((p,i)=>`<div style="transform:rotate(${i*45}deg)"><img src="${prizeIcon(p)}" alt="">${p.n}</div>`).join('');wheelFill();$('wGo').focus({preventScroll:true})}
+function closeWheel(){if(spinning)return;$('lucky').hidden=true;menuFill()}
+function spin(){
+  const k=spinsLeft();if(spinning||!k)return wheelFill();
+  // The prize is picked and saved before the wheel moves, so closing the game can't lose it.
+  const i=Math.floor(Math.random()*WHEEL.length),p=WHEEL[i];save.spin={d:today(),n:3-k};if(p.f)p.f();else save.boost=[...save.boost,...p.b].slice(-8);store();aids();
+  spinning=true;wheelFill('Good luck!');wake();const from=turnA%360,to=360*(calm?0:6)-i*45+(Math.random()-.5)*30,ms=calm?1:4800,t0=performance.now();let peg=Math.floor(from/22.5),flick=0;
+  const step=t=>{const f=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-f)**3.4;turnA=from+(to-from)*e;$('wRot').style.transform=`rotate(${turnA}deg)`;const q=Math.floor(turnA/22.5);if(q!==peg){peg=q;flick=1;play1('tick',1-f)}flick*=.86;$('wPt').style.transform=`rotate(${-24*flick}deg)`;if(f<1)return requestAnimationFrame(step);$('wPt').style.transform='';setTimeout(()=>prize(p),calm?0:350)};requestAnimationFrame(step)}
+function prize(p){
+  spinning=false;wheelFill();play1('cheer',2);play1('bonus');const o=$('main').getBoundingClientRect(),w=$('wRot').getBoundingClientRect();if(!calm)for(let k=0;k<70;k++){const a=Math.random()*6.28,v=120+Math.random()*420;stars.push({x:w.x-o.x+w.width/2,y:w.y-o.y+w.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:['#ffd65a','#fff','#7ff0ff','#ff8a6a'][k%4],t:clk()})}
+  const left=spinsLeft();card(`<h2>You won!</h2><img class="prize" src="${prizeIcon(p)}" alt=""><p><b>${p.t[0].toUpperCase()+p.t.slice(1)}</b><br>${p.b?'Ready for the next level you start.':'Added to your helpers.'}</p><div class="row">${left?'<button class="go" data-spin>Spin again</button>':''}<button ${left?'class="q"':'class="go"'} data-wdone>Done</button></div>`);if(!calm)$('card').querySelector('.prize').animate([{scale:0,rotate:'-40deg'},{scale:1.25,rotate:'8deg',offset:.6},{scale:1,rotate:'0deg'}],{duration:560,easing:'ease-out'});$('wSay').textContent='You won '+p.t}
+$('mWheel').onclick=openWheel;$('wGo').onclick=spin;$('wX').onclick=closeWheel;
 // ----- the map: the green picture shows through wherever the river has reached
 const MW=940,MH=2200,dryM=new Image(),wetM=new Image(),cosA=Math.cos(35*Math.PI/180);
 const track=(()=>{const p=[];for(let k=0;k<=1400;k++){const t=k/1400;p.push([(3.6*Math.sin(Math.PI*7*t)+4.7)*100,(11-(10-20*t)*cosA)*100])}const d=[0];for(let k=1;k<p.length;k++)d.push(d[k-1]+Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]));
@@ -743,14 +838,20 @@ const closeMap=()=>{flowRun++;$('map').hidden=true;if(!$('menu').hidden)return m
 // ----- opening menu, over a slow pan of the player's own river
 function menuFill(){
   const going=made>0&&S.moves>0&&!won(S),N=LEVELS.length,st=Object.values(save.stars).reduce((a,b)=>a+b,0);
-  $('mPlay').textContent=going?(day?'Continue daily':`Continue level ${n+1}`):`Play level ${save.open+1}`;$('mSnd').textContent=save.sound?'Sound on':'Sound off';
-  $('mStat').textContent=st?`${st} of ${N*3} stars${save.streak>1?`, win streak ${save.streak}`:''}`:'';
+  $('mPlay').textContent=going?(day?'Continue daily':`Continue level ${n+1}`):`Play level ${save.open+1}`;if(!$('tDay').src)$('tDay').src=icon('prism');
+  $('sDay').textContent=save.day?.d===today()?`Best ${save.day.score}`:'New today';$('sMap').textContent=`${beaten()} of ${N}`;const sp=spinsLeft();$('sWheel').textContent=sp?sp===1?'1 free spin':sp+' free spins':'Back tomorrow';$('nWheel').hidden=!sp;$('nWheel').textContent=sp;
+  $('stock').innerHTML=[['ham','ham','hammers'],['buc','buc','buckets'],['sc','hour','second chances']].map(([k,i,t])=>`<span><img src="${icon(i)}" alt="${t}">${save.help[k]}</span>`).join('');
+  $('mStat').textContent=st?`★ ${st} of ${N*3}${save.streak>1?` · Win streak ${save.streak}`:''}`:'';
   rv=riverOf(save.open);const R=RIVERS[rv];if(R.dry.naturalWidth&&R.wet.naturalWidth){mapDraw(beaten());const c=$('mm');c.width=MW;c.height=MH;c.getContext('2d').drawImage($('mc'),0,0);c.classList.add('on')}
 }
 function openMenu(){clearTimeout(idle);aim=null;aids();loadMap();$('ov').hidden=true;$('map').hidden=true;$('menu').hidden=false;menuFill()}
-$('bMenu').onclick=openMenu;$('b_ham').onclick=()=>setAim('ham');$('b_buc').onclick=()=>setAim('buc');
+// ----- pause
+const restart=()=>{const f=()=>begin(n,null,day);atRisk()?leave(f):f()},snd1=()=>{save.sound=!save.sound;store();snd();wake();flow();play1('pick')};
+const svg=k=>`<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+function pause(){if(!$('ov').hidden)return;if(aim){aim=null;aids()}card(`<h2>${day?'Daily puzzle':'Level '+(n+1)}</h2><p>${!day&&save.stars[n]?`Your best: ${save.stars[n]} of 3 stars.`:day?nice(day):HARD(n)?'A hard one. Take your time.':'Bring the water to every plant.'}</p><div class="list"><button class="go" data-x>Resume</button><button data-again>${svg('again')}Restart</button><div class="two"><button class="q" data-map>${svg('map')}Map</button><button class="q" data-rules>${svg('book')}Rules</button><button class="q" data-snd>${svg(save.sound?'on':'off')}${save.sound?'Sound on':'Sound off'}</button><button class="q" data-home>${svg('home')}Menu</button></div></div>`)}
+$('bMenu').onclick=pause;$('b_ham').onclick=()=>setAim('ham');$('b_buc').onclick=()=>setAim('buc');
 $('mPlay').onclick=()=>{if(made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge()}else begin(save.open);cv.focus({preventScroll:true})};
-$('mDaily').onclick=()=>{if(day&&made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge();return}const f=()=>{$('mDaily').textContent='Preparing…';setTimeout(()=>{begin(save.open,null,today());$('mDaily').textContent='Daily puzzle'},30)};atRisk()?leave(f):f()};
+$('mDaily').onclick=()=>{if(day&&made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge();return}const f=()=>{$('sDay').textContent='Preparing…';setTimeout(()=>{begin(save.open,null,today());0},30)};atRisk()?leave(f):f()};
 // ----- backup code: levels, stars and streak packed into letters, with a check so typing slips are caught.
 // Bytes: version, open level, streak, helpers (two bytes, from version 2 on), stars (four levels a byte), two check bytes. Letters leave out I, L, O and U.
 const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -774,24 +875,24 @@ function restore(){
   const t=$('bIn').value,v=fromCode(t),say=m=>$('bMsg').textContent=m;if(!t.trim())return say('Paste your code first.');if(!v)return say('That code isn’t right. Check that you copied all of it.');
   const old=toCode(save);save.open=Math.max(save.open,v.open);save.streak=Math.max(save.streak,v.streak);for(const i in v.stars){if(!v.help&&HARD(+i)&&!save.stars[i])give('buc');save.stars[i]=Math.max(save.stars[i]||0,v.stars[i])}if(v.help){for(const k in v.help)save.help[k]=Math.max(save.help[k],v.help[k]);save.paid=Math.max(save.paid,Math.floor(sum()/10))}else pay();if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++;
   if(toCode(save)===old)return say('You already have everything in this code.');
-  store();if(!going())begin(save.open);openMenu();const c=Object.values(save.stars).reduce((a,b)=>a+b,0);play1('star',2);card(`<h2>Welcome back!</h2><p>You have ${c} ${c===1?'star':'stars'}, and level ${save.open+1} is ready to play.</p><div class="row"><button data-x>Continue</button></div>`);
+  store();if(!going())begin(save.open);openMenu();const c=Object.values(save.stars).reduce((a,b)=>a+b,0);play1('star',2);card(`<h2>Welcome back!</h2><p>You have ${c} ${c===1?'star':'stars'}, and level ${save.open+1} is ready to play.</p><div class="row"><button class="go" data-x>Continue</button></div>`);
 }
 $('mBack').onclick=backup;
-$('mMap').onclick=()=>openMap();$('mRules').onclick=()=>$('bHelp').click();$('mSnd').onclick=()=>{$('bSnd').click();menuFill()};
+$('mMap').onclick=()=>openMap();$('mRules').onclick=()=>rules();$('mSnd').onclick=snd1;
 // True when leaving now would end a win streak.
 const atRisk=()=>made>0&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0;
 $('mX').onclick=closeMap;$('mDay').onclick=()=>atRisk()?leave(goDay):goDay();$('mT').onclick=e=>{const b=e.target.closest('button');if(b){flowRun++;openMap(undefined,+b.dataset.rv)}};$('mScroll').onclick=e=>{const b=e.target.closest('.nd');if(!b)return;flowRun++;const i=+b.dataset.n;
   if(made&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0)return leave(()=>begin(i));begin(i)};
 // Leaving a new level part way ends a streak, so ask first.
-let then=null;const leave=f=>{then=f;card(`<h2>Leave this level?</h2><p>You’ll lose your win streak of ${save.streak}.</p><div class="row"><button data-x>Keep playing</button><button class="q" data-leave>Leave</button></div>`)};
+let then=null;const leave=f=>{then=f;card(`<h2>Leave this level?</h2><p>You’ll lose your win streak of ${save.streak}.</p><div class="row"><button class="go" data-x>Keep playing</button><button class="q" data-leave>Leave</button></div>`)};
 function card(h){clearTimeout(idle);$('card').innerHTML=h;$('ov').hidden=false;$('card').focus()}
-$('bRe').onclick=()=>{const f=()=>begin(n,null,day);made&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0?leave(f):f()};$('bHint').onclick=()=>{if(!busy&&$('ov').hidden)hint()};
-$('bHelp').onclick=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('lk0'),'Crush a gem beside a lock of the same colour to open it.'],[icon('dam1'),'Match beside a dam twice to break it. Water then bursts through and digs four tiles ahead.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.'],[icon('hour'),'Second chance: 3 more moves when you run out, once per level. Every 10 stars earns one.'],[icon('ham'),'Hammer: crush any one tile without using a move. Your first daily puzzle win each day earns one.'],[icon('buc'),'Bucket: pour water on a dry hollow without using a move. Beating a hard level for the first time earns one.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
+$('bHint').onclick=()=>{if(!busy&&$('ov').hidden)hint()};
+const rules=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('lk0'),'Crush a gem beside a lock of the same colour to open it.'],[icon('dam1'),'Match beside a dam twice to break it. Water then bursts through and digs four tiles ahead.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.'],[icon('hour'),'Second chance: 3 more moves when you run out, once per level. Every 10 stars earns one.'],[icon('ham'),'Hammer: crush any one tile without using a move. Your first daily puzzle win each day earns one.'],[icon('buc'),'Bucket: pour water on a dry hollow without using a move. Beating a hard level for the first time earns one.'],['img/ui/wheel.webp','Lucky wheel: two free spins a day. All eight slices are equally likely, and every one wins.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
 $('bLv').onclick=()=>openMap();
-$('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('restore'in d)return restore();if('more'in d)return more();if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
+$('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('restore'in d)return restore();if('more'in d)return more();if('again'in d){$('ov').hidden=true;return restart()}if('rules'in d)return rules();if('home'in d)return openMenu();if('snd'in d){snd1();$('ov').hidden=true;return pause()}if('spin'in d){$('ov').hidden=true;return spin()}if('wdone'in d){$('ov').hidden=true;return closeWheel()}if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
   if('go'in d)return openMap(n);d.n?begin(+d.n,null,day&&S.moves<=0&&!won(S)?day:null):shut();cv.focus({preventScroll:true})};
 const shut=()=>{$('ov').hidden=true;if(!$('menu').hidden)return;$('map').hidden=true;if(!busy&&(won(S)||S.moves<=0))begin(n,null,day);else nudge()};
-const snd=()=>$('bSnd').textContent=save.sound?'Sound':'Muted';snd();$('bSnd').onclick=()=>{save.sound=!save.sound;store();snd();wake();flow();play1('pick')};
+const snd=()=>{const b=$('mSnd');b.querySelector('use').setAttribute('href',save.sound?'#i-on':'#i-off');b.setAttribute('aria-label',save.sound?'Sound is on':'Sound is off')};snd();
 const cell=e=>{const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);return x<0||y<0||x>=W||y>=H?-1:y*W+x};
 let drag=null;
 cv.onpointerdown=e=>{key=false;const i=cell(e);if(busy||i<0)return;drag={i,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
@@ -801,12 +902,12 @@ cv.onpointercancel=()=>drag=null;
 cv.onkeydown=e=>{const d={ArrowDown:W,ArrowUp:-W,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d&&e.key!==' '&&e.key!=='Enter')return;e.preventDefault();key=true;if(!d&&aim)return useAid(cur);
   if(d){if(NB[cur].includes(cur+d)){const a=cur;cur+=d;if(sel===a)go(a,cur)}}else if(!busy)sel=sel===cur||!S.g[cur]?-1:cur;
   const g=V.g[cur],c=V.b[cur];cv.setAttribute('aria-label',`${g?(g.s==='b'?'rainbow gem':['red','yellow','violet','green','white'][g.k]+({h:' striped',v:' striped',w:' boxed'}[g.s]||'')):{'#':'stone','<':'arrow left','>':'arrow right','^':'arrow up',v:'arrow down',o:'powder jar',k:'water wheel',g:'gate',C:'clay pot',f:'fire',s:'sand',0:'red lock',1:'yellow lock',2:'violet lock',3:'green lock',4:'white lock',d:'dam',e:'cracked dam',F:'broken dam','-':'channel, left to right','|':'channel, top to bottom',L:'channel, top to right',r:'channel, right to bottom',7:'channel, bottom to left',J:'channel, left to top',D:'plant',S:'spring'}[c]||'empty'}, row ${(cur/W|0)+1}, column ${cur%W+1}`)};
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(aim)return setAim(null);if(!$('ov').hidden)shut();else if(!$('map').hidden)closeMap()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(aim)return setAim(null);if(!$('ov').hidden){if(!$('lucky').hidden)$('ov').hidden=true;else shut()}else if(!$('lucky').hidden)closeWheel();else if(!$('map').hidden)closeMap();else if($('menu').hidden&&!busy)pause()});
 const start=d=>{size();if(d?.S2){uid=Math.max(uid,d.uid);made=d.made||0;longest=d.longest||0;dice.seed=d.seed??null;begin(d.n,d.S2,d.day)}else{begin(save.open);openMenu()}requestAnimationFrame(paint)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S?{n,S2:S,uid,busy,day,made,longest,seed:dice.seed}:{});
 // Show the board once the pictures are in; the green ruins follow quietly.
 {
-  const walls=[...document.querySelectorAll('.wall:not(.wet)')],all=[sheet,sea,...walls];let got=0;
+  const walls=[...document.querySelectorAll('.wall:not(.wet)')],ui=['panel','green','gold','wood','rwood'].map(k=>{const m=new Image();m.src=`img/ui/${k}.webp`;return m}),all=[sheet,sea,...walls,...ui];let got=0;
   const ready=m=>new Promise(r=>{const ok=()=>{$('lb').style.setProperty('--p',++got/all.length*100+'%');r()};m.complete&&m.naturalWidth?ok():(m.onload=ok,m.onerror=ok)});
   sheet.src='img/atlas.webp';sea.src='img/water.webp';
   Promise.all(all.map(ready)).then(()=>{
