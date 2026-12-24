@@ -56,7 +56,8 @@ textarea.share{width:100%;height:84px;resize:none;background:#170d07;color:var(-
 #menu::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a0e07cc,#1a0e0726 34%,#1a0e0726 48%,#1a0e07d9)}
 .mcol{position:relative;z-index:1;height:100%;max-width:430px;margin:0 auto;padding:max(26px,6dvh) 22px max(22px,4dvh);display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:auto}
 .logo h1{margin:0;white-space:normal;font-size:clamp(46px,15vw,76px);line-height:.95;color:#ffe3a0;text-wrap:balance;text-shadow:0 2px 0 #a8641c,0 4px 0 #5f3510,0 8px 18px #000c}.logo p{margin:14px auto 0;max-width:290px;font-size:18px;text-shadow:0 1px 6px #000,0 0 14px #000}
-.mbtn{display:grid;gap:10px;margin-top:24px}.mbtn button{font-size:18px;min-height:52px}#mPlay{font-size:25px;min-height:68px;box-shadow:0 0 0 1px #4d2d12,0 5px 0 #7a4b1c,0 10px 22px #000a}.mbtn div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#mStat{margin:4px 0 0;font-size:16px;min-height:1.35em;text-shadow:0 1px 5px #000}
+.mbtn{display:grid;gap:10px;margin-top:24px}.mbtn button{font-size:18px;min-height:52px}#mPlay{font-size:25px;min-height:68px;box-shadow:0 0 0 1px #4d2d12,0 5px 0 #7a4b1c,0 10px 22px #000a}.mbtn div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mbtn div button{font-size:16px;padding-inline:4px}
+textarea.code{height:auto;width:100%;box-sizing:border-box;font:700 18px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;text-transform:uppercase;padding:10px;border-radius:8px;border:1px solid #c98a35;background:#120904;color:#ffe9b0;resize:none}textarea.code::placeholder{color:#b89b70;text-transform:none;letter-spacing:0;font-weight:500}.card label{display:block;margin:18px 0 6px;font-weight:800}#bMsg{min-height:1.4em;margin:8px 0 0}#mStat{margin:4px 0 0;font-size:16px;min-height:1.35em;text-shadow:0 1px 5px #000}
 @media(prefers-reduced-motion:reduce){#mm{animation:none}}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
 #ov{position:absolute;inset:0;z-index:9;display:grid;place-items:safe center;padding:14px;overflow:auto;background:#1a0e07a6}
@@ -87,7 +88,7 @@ textarea.share{width:100%;height:84px;resize:none;background:#170d07;color:var(-
 <div id="mScroll"><div id="mBox"><canvas id="mc" aria-hidden="true"></canvas><div id="mN"></div></div></div></section>
 <section id="menu" aria-label="Main menu" hidden><canvas id="mm" aria-hidden="true"></canvas><div class="mcol">
 <div class="logo"><h1>Wake the river</h1><p>Crush gems. Free the water. Bring the ruins back to life.</p></div>
-<div class="mbtn"><button id="mPlay">Play</button><button class="q" id="mDaily">Daily puzzle</button><button class="q" id="mMap">River map</button><div><button class="q" id="mRules">Rules</button><button class="q" id="mSnd">Sound</button></div><p id="mStat"></p></div></div></section>
+<div class="mbtn"><button id="mPlay">Play</button><button class="q" id="mDaily">Daily puzzle</button><button class="q" id="mMap">River map</button><div><button class="q" id="mRules">Rules</button><button class="q" id="mSnd">Sound</button><button class="q" id="mBack">Backup</button></div><p id="mStat"></p></div></div></section>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
 <div id="ov" hidden><div class="card" id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 </main>
@@ -669,6 +670,32 @@ function openMenu(){clearTimeout(idle);loadMap();$('ov').hidden=true;$('map').hi
 $('bMenu').onclick=openMenu;
 $('mPlay').onclick=()=>{if(made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge()}else begin(save.open);cv.focus({preventScroll:true})};
 $('mDaily').onclick=()=>{if(day&&made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge();return}const f=()=>{$('mDaily').textContent='Preparing…';setTimeout(()=>{begin(save.open,null,today());$('mDaily').textContent='Daily puzzle'},30)};atRisk()?leave(f):f()};
+// ----- backup code: levels, stars and streak packed into letters, with a check so typing slips are caught.
+// Bytes: version, open level, streak, stars (four levels a byte), two check bytes. Letters leave out I, L, O and U.
+const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const check=b=>{let a=7,c=3;for(const x of b){a=(a*31+x)%251;c=(c+a*7+x)%241}return[a,c]};
+function toCode(v){
+  const b=[1,v.open,Math.min(255,v.streak)];for(let i=0;i<=v.open;i+=4){let q=0;for(let j=0;j<4;j++)q|=(v.stars[i+j]||0)<<j*2;b.push(q)}b.push(...check(b));
+  let o='',a=0,k=0;for(const x of b){a=a<<8|x;k+=8;while(k>=5){k-=5;o+=ABC[a>>k&31]}a&=(1<<k)-1}if(k)o+=ABC[a<<5-k&31];
+  return'WAKE-'+o.match(/.{1,4}/g).join('-');
+}
+function fromCode(t){
+  t=t.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^WAKE/,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  const b=[];let a=0,k=0;for(const c of t){const x=ABC.indexOf(c);if(x<0)return null;a=a<<5|x;k+=5;if(k>=8){k-=8;b.push(a>>k&255);a&=(1<<k)-1}}
+  if(a||k>4||b.length<6||b[0]!==1)return null;const c=b.splice(-2),d=check(b),open=b[1];if(c[0]!==d[0]||c[1]!==d[1]||open>=LEVELS.length||b.length!==3+(open>>2)+1)return null;
+  const stars={};for(let i=0;i<=open;i++){const q=b[3+(i>>2)]>>i%4*2&3;if(q)stars[i]=q}return{open,streak:b[2],stars};
+}
+const going=()=>made>0&&S.moves>0&&!won(S);
+function backup(){card(`<h2>Backup code</h2><p>This code holds your levels, stars and win streak. Keep it somewhere safe, like a message to yourself.</p><textarea class="share code" readonly rows="2" aria-label="Your backup code">${toCode(save)}</textarea><div class="row"><button data-copy>Copy code</button></div>
+<label for="bIn">Have a code already?</label><textarea class="code" id="bIn" rows="2" placeholder="Paste it here" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea><p id="bMsg" role="status"></p><div class="row"><button data-restore>Restore</button><button class="q" data-x>Close</button></div>`)}
+// Restoring only ever adds: the better result of each level is kept.
+function restore(){
+  const t=$('bIn').value,v=fromCode(t),say=m=>$('bMsg').textContent=m;if(!t.trim())return say('Paste your code first.');if(!v)return say('That code isn’t right. Check that you copied all of it.');
+  const old=toCode(save);save.open=Math.max(save.open,v.open);save.streak=Math.max(save.streak,v.streak);for(const i in v.stars)save.stars[i]=Math.max(save.stars[i]||0,v.stars[i]);if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++;
+  if(toCode(save)===old)return say('You already have everything in this code.');
+  store();if(!going())begin(save.open);openMenu();const c=Object.values(save.stars).reduce((a,b)=>a+b,0);play1('star',2);card(`<h2>Welcome back!</h2><p>You have ${c} ${c===1?'star':'stars'}, and level ${save.open+1} is ready to play.</p><div class="row"><button data-x>Continue</button></div>`);
+}
+$('mBack').onclick=backup;
 $('mMap').onclick=()=>openMap();$('mRules').onclick=()=>$('bHelp').click();$('mSnd').onclick=()=>{$('bSnd').click();menuFill()};
 // True when leaving now would end a win streak.
 const atRisk=()=>made>0&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0;
@@ -680,7 +707,7 @@ function card(h){clearTimeout(idle);$('card').innerHTML=h;$('ov').hidden=false;$
 $('bRe').onclick=()=>{const f=()=>begin(n,null,day);made&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0?leave(f):f()};$('bHint').onclick=()=>{if(!busy&&$('ov').hidden)hint()};
 $('bHelp').onclick=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
 $('bLv').onclick=()=>openMap();
-$('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
+$('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('restore'in d)return restore();if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
   if('go'in d)return openMap(n);d.n?begin(+d.n,null,day&&S.moves<=0&&!won(S)?day:null):shut();cv.focus({preventScroll:true})};
 const shut=()=>{$('ov').hidden=true;if(!$('menu').hidden)return;$('map').hidden=true;if(!busy&&(won(S)||S.moves<=0))begin(n,null,day);else nudge()};
 const snd=()=>$('bSnd').textContent=save.sound?'Sound':'Muted';snd();$('bSnd').onclick=()=>{save.sound=!save.sound;store();snd();wake();flow();play1('pick')};
