@@ -5,6 +5,11 @@
 <title>Wake the river</title>
 <meta name="claude:search" content="A match-3 game with Candy Crush style swapping, set in realistic sunlit sandstone ruins, similar in spirit to Diamond Digger Saga. Swap cut gemstones to match three; each match digs the ground so water can flow to a dry plant. Water sets off arrow traps, powder jars and water wheels, puts out fires, holds back drifting sand and runs through stone channels you turn. The ruins grow green when the plant drinks, and a map of the river turns green level by level. Opens on a main menu. Has win streaks and a daily puzzle with a shareable result.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24150d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Wake the river">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@500;800&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#24150df2;--cream:#f8e8c4;--bronze:#c98a35;--s:min(calc((100vw - 4px)/9.7),calc((100dvh - 250px)/11.7),82px)}
@@ -735,5 +740,6 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S?{n,S2:S,uid,busy,day,made,lon
 }
 }
 </script>
+<script>if('serviceWorker'in navigator&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
