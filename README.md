@@ -2,4 +2,4 @@
 
 A match-3 puzzle game. Swap gems to dig the ground, lead the water to the dry plant and set off traps on the way.
 
-40 levels, a daily puzzle and a river map that turns green as you play. It runs in any modern browser, on phone or computer. Open `index.html` through a web host to play.
+60 levels, a daily puzzle, helpers to earn and a river map that turns green as you play. It runs in any modern browser, on phone or computer. Open `index.html` through a web host to play.

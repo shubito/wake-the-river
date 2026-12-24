@@ -1,7 +1,7 @@
 // Keeps a copy of the game so it opens without internet.
 // Online, the newest files always win, so updates arrive as usual.
-const CACHE='wake-the-river-1';
-const FILES=['./','manifest.webmanifest','icons/icon-192.png',...['atlas.webp','water.webp','sand-far.jpg','sand-near.jpg','green-far.jpg','green-near.jpg','map-dry.jpg','map-green.jpg'].map(f=>'img/'+f)];
+const CACHE='wake-the-river-2';
+const FILES=['./','manifest.webmanifest','icons/icon-192.png',...['atlas.webp','water.webp','sand-far.jpg','sand-near.jpg','green-far.jpg','green-near.jpg','map-dry.jpg','map-green.jpg','map2-dry.jpg','map2-green.jpg'].map(f=>'img/'+f)];
 const FONTS=['https://fonts.googleapis.com','https://fonts.gstatic.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 // Other sites on the same address share this storage, so only this game's own old copies are removed.

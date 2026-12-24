@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Wake the river">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@500;800&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#24150df2;--cream:#f8e8c4;--bronze:#c98a35;--s:min(calc((100vw - 4px)/9.7),calc((100dvh - 250px)/11.7),82px)}
+:root{color-scheme:dark;--ink:#24150df2;--cream:#f8e8c4;--bronze:#c98a35;--s:min(calc((100vw - 4px)/9.7),calc((100dvh - 266px)/11.7),82px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:#5d3d22;color:var(--cream);font:500 17px/1.35 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -41,7 +41,12 @@ h1{margin:0 auto 0 0;white-space:nowrap;font-size:clamp(14px,4.4vw,30px);line-he
 #ch b{font-size:clamp(14px,calc(var(--s)*.36),24px);color:#ffe9b0}#ch span{display:flex;gap:3px}#ch i{flex:1;height:5px;border-radius:3px;background:#5c3b22}#ch i.on{background:#59dbe6}
 #ch.full{border-color:#ffe08a;box-shadow:0 0 16px #ffc84d}#ch.full i{background:#ffd45e}
 #tip{margin:0;flex:1;font-size:16px;line-height:1.2}
-.foot{min-height:52px;padding:5px 14px;text-align:center}
+.foot{min-height:62px;padding:4px 5px;text-align:center}
+.foot .aid{flex:none;position:relative;width:52px;height:52px;padding:2px;overflow:visible}.aid img{width:46px;height:46px;display:block;pointer-events:none}.aid i{position:absolute;right:-4px;top:-6px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#ffcf3f;color:#3a1c05;border:1.5px solid #6b3b0a;font:800 14px/18px "Alegreya Sans",sans-serif;text-align:center}
+.aid.none img{opacity:.4;filter:grayscale(.7)}.aid.none i{background:#7a6248;color:#f8e8c4}.aid.aim{border-color:#fff;background:linear-gradient(#ffe39a,#c98a35);box-shadow:0 0 0 2px #7a3d08,0 0 16px 4px #ffd45e}
+button.more{display:flex;align-items:center;gap:10px;margin:0 auto 14px;padding:8px 20px 8px 12px;font-size:20px;text-align:start;box-shadow:0 0 0 1px #4d2d12,0 0 20px #ffcf5a80}.more img{width:52px;height:52px}.more small{display:block;font:800 15px/1.2 "Alegreya Sans",sans-serif;margin-top:3px}.card p.hintp{margin:14px 0 0;font-size:15.5px;opacity:.85}
+.tabs{display:flex;gap:8px;padding:6px max(10px,calc(50vw - 300px));background:#1d110a;z-index:1}.tabs button{flex:1;font-size:14px;padding:5px 6px}.tabs small{display:block;font:500 13px/1.2 "Alegreya Sans",sans-serif;margin-top:2px}
+.nd.hard:not(:disabled):not(.now){background:linear-gradient(#ffb48a,#c4512c);border-color:#ffe0c8}.nd.hard small{color:#5a1400}.nd.hard:disabled{background:linear-gradient(#a8745c,#7a4232)}
 #map{position:absolute;inset:0;z-index:8;background:#3a2412;display:flex;flex-direction:column;animation:mapin .25s}@keyframes mapin{from{opacity:0}}
 .mbar{display:flex;align-items:center;gap:8px;background:linear-gradient(#2a190f,#1d110a);border-bottom:2px solid var(--bronze);padding:5px max(10px,calc(50vw - 300px));z-index:1}.mbar div{margin-right:auto;line-height:1.1;font-size:14px}.mbar b{display:block;font-size:17px;color:#f4d592}.mbar button{padding:4px 11px;font-size:14px}
 #mScroll{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}#mBox{position:relative;width:min(100%,600px);margin:0 auto;aspect-ratio:940/2200;box-shadow:0 0 40px #000a}#mc{width:100%;height:100%;display:block}
@@ -87,9 +92,9 @@ textarea.code{height:auto;width:100%;box-sizing:border-box;font:700 18px/1.5 ui-
 <div class="box" id="box">
 <img class="wall far" src="img/sand-far.jpg" alt=""><img class="wall near" src="img/sand-near.jpg" alt=""><img class="wall far wet" id="gf" alt=""><img class="wall near wet" id="gn" alt="">
 <canvas id="cv" tabindex="0" role="application" aria-label="Temple floor. Arrow keys move the marker, space picks up a gem, then an arrow swaps it."></canvas><canvas id="sp" aria-hidden="true"></canvas><div id="ch" aria-hidden="true" hidden></div></div>
-<div class="bar foot"><p id="tip" role="status"></p></div>
+<div class="bar foot"><button class="q aid" id="b_ham"><img alt=""><i>0</i></button><p id="tip" role="status"></p><button class="q aid" id="b_buc"><img alt=""><i>0</i></button></div>
 </div>
-<section id="map" aria-label="Map of the river" hidden><div class="mbar"><div><b id="mCount"></b><span id="mSub"></span></div><button id="mDay">Daily puzzle</button><button class="q" id="mX">Close</button></div>
+<section id="map" aria-label="Map of the river" hidden><div class="mbar"><div><b id="mCount"></b><span id="mSub"></span></div><button id="mDay">Daily puzzle</button><button class="q" id="mX">Close</button></div><div class="tabs" id="mT"></div>
 <div id="mScroll"><div id="mBox"><canvas id="mc" aria-hidden="true"></canvas><div id="mN"></div></div></div></section>
 <section id="menu" aria-label="Main menu" hidden><canvas id="mm" aria-hidden="true"></canvas><div class="mcol">
 <div class="logo"><h1>Wake the river</h1><p>Crush gems. Free the water. Bring the ruins back to life.</p></div>
@@ -100,13 +105,13 @@ textarea.code{height:auto;width:100%;box-sizing:border-box;font:700 18px/1.5 ui-
 <script id="core">
 // Rules only, no DOM. A level is 9 x 10 characters:
 // . ground with a gem on it, # stone, < > ^ v arrow traps, o powder jar, k water wheel, g gate, C crate, S spring, D plant,
-// f fire, s drifting sand, and turning channels: - | straight, L r 7 J corners
+// 0-4 colour lock, d dam, e cracked dam, F broken dam that will burst when water comes, f fire, s drifting sand, and turning channels: - | straight, L r 7 J corners
 const W=9,H=10,Z=W*H,A={'>':1,'<':-1,'^':-W,'v':W},KINDS=5;let uid=1;
 const NB=Array.from({length:Z},(_,i)=>{const x=i%W,o=[];if(i+W<Z)o.push(i+W);if(x)o.push(i-1);if(x<W-1)o.push(i+1);if(i>=W)o.push(i-W);return o});
 // Dice. With a seed the same swaps always give the same gems, which the daily puzzle needs.
 const dice={seed:null};const roll=()=>{if(dice.seed===null)return Math.random();let t=dice.seed=dice.seed+0x6D2B79F5|0;t=Math.imul(t^t>>>15,1|t);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};
 const rnd=n=>Math.floor(roll()*n),gem=(k=rnd(KINDS),s='')=>({id:uid++,k,s});
-const trap=c=>c in A||c==='o'||c==='k',wakes=c=>trap(c)||c==='f';
+const trap=c=>c in A||c==='o'||c==='k',wakes=c=>trap(c)||c==='f'||c==='F',STOP='#gSDfdeF01234',lock=c=>c>='0'&&c<='4';
 // Channels only let water through their open sides. A match beside one turns it a quarter clockwise.
 const SIDE={'-':[1,-1],'|':[W,-W],L:[-W,1],r:[1,W],7:[W,-1],J:[-1,-W]},TURN={'-':'|','|':'-',L:'r',r:'7',7:'J',J:'L'};
 const open=(c,d)=>!SIDE[c]||SIDE[c].includes(d),flows=(b,a,c)=>open(b[a],c-a)&&open(b[c],a-c);
@@ -135,12 +140,15 @@ const sq=(i,r)=>{const o=[];for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const X
 function common(g){const n=Array(KINDS).fill(0);g.forEach(p=>p&&p.k>=0&&n[p.k]++);return n.indexOf(Math.max(...n))}
 // Crushes cells, digs the ground under them and sets off any special gems among them.
 function crush(s,cells,deep,soft){
-  const dead=new Set(),broke=[],fx=[],q=[...cells];
+  const dead=new Set(),hurt=new Set(),broke=[],fx=[],q=[...cells];
   while(q.length){const i=q.pop(),c=s.b[i];if(dead.has(i))continue;
     if(c==='s'){s.b[i]='.';if(!soft)s.dug[i]=true;broke.push([i,c]);continue}
-    if(c==='C'||deep&&(c==='#'||c==='g'||c==='f')){s.b[i]='.';s.dug[i]=true;broke.push([i,c]);continue}
+    if(c==='d'||c==='e'){if(!hurt.has(i)){hurt.add(i);if(c==='e'||deep){s.b[i]='F';s.dug[i]=true}else s.b[i]='e';broke.push([i,c])}continue}
+    if(c==='C'||deep&&(c==='#'||c==='g'||c==='f'||lock(c))){s.b[i]='.';s.dug[i]=true;broke.push([i,c]);continue}
     if(c!=='.')continue;
     s.dug[i]=true;const p=s.g[i];if(!p)continue;dead.add(i);
+    // A gem crushed beside a lock of its own colour opens it.
+    if(p.k>=0)NB[i].forEach(n=>{if(s.b[n]===String(p.k)){s.b[n]='.';s.dug[n]=true;broke.push([n,String(p.k)])}});
     if(p.s){const k=common(s.g),z=p.s==='h'?row(i):p.s==='v'?col(i):p.s==='w'?sq(i,1):s.g.map((e,n)=>n).filter(n=>s.g[n]&&s.g[n].k===k);fx.push({i,s:p.s});q.push(...z)}
   }
   dead.forEach(i=>s.g[i]=null);return{dead:[...dead],broke,fx};
@@ -151,15 +159,17 @@ function water(s,snap){
     const now=[],fire=pend;pend=[];
     for(let i=0;i<Z;i++){if(s.wet[i])continue;const c=s.b[i];if(!(c==='.'&&s.dug[i]||c==='D'||wakes(c)||SIDE[c]))continue;const f=NB[i].find(n=>s.wet[n]&&s.b[n]!=='D'&&flows(s.b,n,i));if(f!==undefined)now.push([i,f])}
     if(!now.length&&!fire.length)return;
-    now.forEach(([i])=>{s.wet[i]=true;const c=s.b[i];if(wakes(c)){fire.push([i,c]);s.b[i]='.';s.dug[i]=true}});
+    now.forEach(([i,f])=>{s.wet[i]=true;const c=s.b[i];if(wakes(c)){fire.push([i,c,i-f]);s.b[i]='.';s.dug[i]=true}});
     if(now.length)snap('wet',{c:now});
-    for(const[i,k]of fire){
+    for(const[i,k,d]of fire){
       const set=n=>{if(trap(s.b[n])){pend.push([n,s.b[n]]);s.b[n]='.';s.dug[n]=true}};
       if(k==='o'){const z=sq(i,1);z.forEach(set);const r=crush(s,z,true);s.score+=r.dead.length*30;snap('boom',{i,...r})}
       else if(k==='k'){const hit=[];s.b.forEach((c,n)=>{if(c==='g'){s.b[n]='.';s.dug[n]=true;hit.push([n,c])}});snap('wheel',{i,dead:[],broke:hit,fx:[]})}
-      else if(k==='f'){const path=[];for(let c=i-W;c>=0&&path.length<4&&!'#gSDf'.includes(s.b[c])&&!SIDE[s.b[c]];c-=W)path.push(c);
+      else if(k==='F'){const path=[];for(let c=i;path.length<4;){const n=c+d;if(!NB[c].includes(n)||STOP.includes(s.b[n])||SIDE[s.b[n]])break;path.push(n);c=n}
+        path.forEach(set);const r=crush(s,path);s.score+=r.dead.length*30;snap('surge',{i,d,path,...r})}
+      else if(k==='f'){const path=[];for(let c=i-W;c>=0&&path.length<4&&!STOP.includes(s.b[c])&&!SIDE[s.b[c]];c-=W)path.push(c);
         path.forEach(set);const r=crush(s,path);s.score+=r.dead.length*30;snap('steam',{i,path,...r})}
-      else{const path=[i];for(let c=i;;){const n=c+A[k];if(!NB[c].includes(n)||'#gSDf'.includes(s.b[n])||SIDE[s.b[n]])break;path.push(n);c=n}
+      else{const path=[i];for(let c=i;;){const n=c+A[k];if(!NB[c].includes(n)||STOP.includes(s.b[n])||SIDE[s.b[n]])break;path.push(n);c=n}
         path.slice(1).forEach(set);const r=crush(s,path);s.score+=r.dead.length*30;snap('arrow',{i,k,path,...r})}
     }
   }
@@ -178,15 +188,17 @@ function settle(s,snap,at,peek){
     rs.forEach(r=>{if(r.c.length===4&&!used.has(r))make.push([spot(r.c),s.g[r.c[0]].k,r.d===1?'v':'h'])});
     const side=[...new Set([...cells].flatMap(i=>NB[i]))],sand=side.filter(i=>s.b[i]==='s');
     const turned=side.filter(i=>SIDE[s.b[i]]).map(i=>[i,s.b[i]]);
-    const r=crush(s,[...cells,...side.filter(i=>s.b[i]==='C')]);r.broke.push(...crush(s,sand,false,true).broke);s.score+=r.dead.length*20*chain;
+    const r=crush(s,[...cells,...side.filter(i=>'Cde'.includes(s.b[i]))]);r.broke.push(...crush(s,sand,false,true).broke);s.score+=r.dead.length*20*chain;
     make.forEach(([i,k,t])=>s.g[i]=gem(k,t));
     snap('clear',{chain,...r,make:make.map(m=>m[0])});at=[];
     water(s,snap);if(turned.length){turned.forEach(([i,c])=>s.b[i]=TURN[c]);snap('turn',{turned});water(s,snap)}
     if(peek)return;fall(s);snap('fall');
   }
 }
+// Mixes the gems when no swap is left.
+function unstick(s,snap){if(won(s)||legal(s).length)return;const sp=s.g.filter(e=>e&&e.s);fill(s);s.g.forEach((e,i)=>{if(e&&sp.length&&rnd(4)===0)s.g[i]={...sp.pop(),id:uid++}});if(runs(s.g).length||!legal(s).length)fill(s);if(!legal(s).length&&s.b.includes('s')){s.b.forEach((c,i)=>{if(c==='s')s.b[i]='.'});fill(s)}snap('shuffle')}
 // Plays one swap. Returns null if nothing would match, else frames for the screen.
-const CHAIN=6,SANDMAX=14,LINK=['clear','arrow','boom','wheel','steam']; // this many links in one swap earns an extra move
+const CHAIN=6,SANDMAX=14,LINK=['clear','arrow','boom','wheel','steam','surge','smash']; // this many links in one swap earns an extra move
 function play(s,a,b,peek){
   const p=s.g[a],q=s.g[b];if(!p||!q||!NB[a].includes(b))return null;
   const special=combo(p,q),t=swap(s.g,a,b);if(!special&&!matchAt(t,a)&&!matchAt(t,b))return null;
@@ -209,8 +221,16 @@ function play(s,a,b,peek){
     const to=[];s.b.forEach((c,i)=>c==='s'&&NB[i].forEach(n=>{if(s.b[n]==='.'&&!s.wet[n])to.push([n,i])}));const dry=to.filter(([n])=>s.dug[n]),q=dry.length?dry:to;
     if(q.length){const[n,from]=q[rnd(q.length)];s.b[n]='s';s.dug[n]=false;s.g[n]=null;snap('sand',{i:n,from})}}
   if(links>2)s.score+=links*links*10;if(links>=CHAIN){s.moves++;snap('bonus')}
-  if(!peek&&!won(s)&&!legal(s).length){const sp=s.g.filter(e=>e&&e.s);fill(s);s.g.forEach((e,i)=>{if(e&&sp.length&&rnd(4)===0)s.g[i]={...sp.pop(),id:uid++}});if(runs(s.g).length||!legal(s).length)fill(s);if(!legal(s).length&&s.b.includes('s')){s.b.forEach((c,i)=>{if(c==='s')s.b[i]='.'});fill(s)}snap('shuffle')}
+  if(!peek)unstick(s,snap);
   return F;
+}
+// Helpers cost no move. The hammer crushes any one tile; the bucket pours water on a tile that is already dug.
+const canAid=(s,k,i)=>k==='ham'?s.b[i]==='.'||'C#gfsde01234'.includes(s.b[i]):s.b[i]==='.'&&s.dug[i]&&!s.wet[i];
+function aid(s,k,i){
+  if(!canAid(s,k,i))return null;let links=0;const F=[],snap=(t,o)=>{if(LINK.includes(t))links++;F.push({t,b:s.b.slice(),g:s.g.slice(),dug:s.dug.slice(),score:s.score,moves:s.moves,links,...o})};
+  s.g=s.g.slice();if(k==='ham'){const r=crush(s,[i],true);s.score+=r.dead.length*30;snap('smash',{i,...r})}else{s.wet[i]=true;snap('pour',{i,dead:[],broke:[],fx:[]})}
+  water(s,snap);fall(s);snap('fall');settle(s,snap,[]);
+  if(links>2)s.score+=links*links*10;if(links>=CHAIN){s.moves++;snap('bonus')}unstick(s,snap);return F;
 }
 // Leftover moves become striped gems that all go off together.
 function finale(s){
@@ -222,7 +242,7 @@ function finale(s){
 function need(s){
   let sum=0;const gate=s.b.includes('k'),dist=(goal)=>{const d=Array(Z).fill(1e9),ch=s.b.slice(),q=[];s.wet.forEach((w,i)=>{if(w&&s.b[i]!=='D'){d[i]=0;q.push(i)}});
     while(q.length){let m=0;for(let n=1;n<q.length;n++)if(d[q[n]]<d[q[m]])m=n;const i=q.splice(m,1)[0];if(goal(i))return d[i];
-      for(const n of NB[i]){const c=s.b[n];let w=c==='.'?(s.dug[n]?0:1):c==='D'||wakes(c)||SIDE[c]?0:c==='C'?1.2:c==='s'?2:c==='g'?(gate?6:1e9):60,to=c;
+      for(const n of NB[i]){const c=s.b[n];let w=c==='.'?(s.dug[n]?0:1):c==='D'||wakes(c)||SIDE[c]?0:c==='C'?1.2:lock(c)?1.7:c==='d'?2.3:c==='e'?1.2:c==='s'?2:c==='g'?(gate?6:1e9):60,to=c;
         if(SIDE[ch[i]])w+=turnsTo(ch[i],n-i)[0]*1.1;if(SIDE[c]){const t=turnsTo(c,i-n);w+=t[0]*1.1;to=t[1]}
         if(d[i]+w<d[n]){if(d[n]===1e9||!q.includes(n))q.push(n);d[n]=d[i]+w;ch[n]=to}}}return 500};
   s.b.forEach((c,i)=>{if(c==='D'&&!s.wet[i])sum+=dist(n=>n===i)});
@@ -250,54 +270,74 @@ const waterRun=water;
 </script>
 <script id="levels">
 // Score needed for one, two and three stars on each level, set from hundreds of bot games.
-const GOALS=[[1600,4200,6400],[2600,5800,8800],[2400,5400,8200],[2700,6100,9300],[2100,4600,7000],[1600,3600,5400],[2800,6200,9400],[2100,4600,7000],[1700,3800,5700],[2800,6300,9600],[2100,4600,7000],[2800,6300,9600],[1900,4200,6400],[2600,5800,8800],[2200,4800,7300],[1800,4000,6100],[2800,6300,9500],[2200,5000,7500],[3200,7100,10700],[2200,5000,7500],[1600,3600,5500],[2400,5300,8100],[2300,5200,7900],[2400,5400,8200],[2400,5400,8200],[2600,5700,8700],[1100,3500,5300],[2500,5600,8500],[2200,4900,7400],[2500,5500,8400],[1800,4000,6100],[2300,5100,7800],[2300,5100,7800],[2400,5400,8200],[1800,4100,6200],[3200,7000,10600],[3000,6700,10200],[2700,6100,9200],[2200,4800,7300],[3000,6600,10000]];
+const GOALS=[[2100,4600,7000],[2700,6000,9100],[2300,5200,7900],[2800,6300,9600],[2300,5100,7700],[1900,4300,6500],[2800,6300,9500],[2300,5100,7700],[1400,3200,4900],[3800,8400,12700],[2200,4800,7300],[3000,6700,10200],[2200,4800,7200],[3200,7100,10700],[2200,4800,7200],[2100,4600,7000],[3100,6900,10400],[2200,4800,7200],[3200,7100,10800],[2400,5300,8100],[1000,2700,4100],[2100,4800,7200],[2500,5500,8400],[2400,5400,8200],[2800,6200,9400],[2100,4700,7100],[1000,2700,4100],[2400,5300,8100],[2300,5100,7700],[3100,6800,10300],[1300,3000,4500],[1800,4000,6000],[2400,5400,8200],[2200,4800,7200],[1900,4200,6300],[2800,6300,9500],[2300,5800,8800],[3300,7300,11000],[2900,6500,9800],[3200,7200,10900],[1600,3600,5500],[2300,5100,7800],[2200,4800,7300],[3600,8100,12300],[1000,2800,4300],[1800,4600,7000],[1100,3100,4700],[1800,3900,5900],[1800,3900,5900],[2900,6500,9900],[900,2400,3600],[2100,4600,7000],[1800,3900,5900],[1800,4100,6200],[2500,5500,8300],[1800,4000,6000],[2800,6300,9500],[2800,6300,9600],[2400,5300,8000],[2200,4800,7200]];
 const LEVELS=[
- {moves:14,map:'...#S#..............................................................................#D#...'},
- {moves:21,map:'......#S#.........#.......#....#.....>.....<.....................................#D#......'},
- {moves:28,map:'...#S#.....................##>.>.<##...###.....................###...###............#D#...'},
- {moves:22,map:'#S#........................###.o.###.........#..ov...#.................................#D#'},
- {moves:16,map:'......#S#............C.C......>.<..............C.#.C......C....C...#...C.........#D#......'},
- {moves:10,map:'...#S#................#.....>.....<.........k.............#.................g.......#D#...'},
+ {moves:18,map:'...#S#..............................................................................#D#...'},
+ {moves:23,map:'......#S#.........#.......#....#.....>.....<.....................................#D#......'},
+ {moves:27,map:'...#S#.....................##>.>.<##...###.....................###...###............#D#...'},
+ {moves:23,map:'#S#........................###.o.###.........#..ov...#.................................#D#'},
+ {moves:18,map:'......#S#............C.C......>.<..............C.#.C......C....C...#...C.........#D#......'},
+ {moves:15,map:'...#S#................#.....>.....<.........k.............#.................g.......#D#...'},
  {moves:23,map:'...#S#...............###...##....o##.............v........<........>.............#D#...#D#'},
- {moves:13,map:'...#S#............##.....##.o.<.>.......#.......<.>...#...o...#...C.C...............#D#...'},
- {moves:12,map:'...#S#............#.CC.CC.####...###...<.>.......C............k..........g.....g.#D#...#D#'},
- {moves:20,map:'#S#...............##.o...##............>.<......v#v...C.......C##C...C##...............#D#'},
- {moves:13,map:'#S#..................k.........v....###...####<..v..>##..o.o..#................g.......#D#'},
- {moves:21,map:'...#S#...............###.....CCvCC............Co...oC.###...###.<.....>..........#D#...#D#'},
- {moves:14,map:'#S#..................v.v...#.<.>.>.#...C#C...C.......C...........#####k........g.......#D#'},
- {moves:21,map:'...#S#............o...#...o>.v...v.<...o.....C.#####.C...###.....................#D#...#D#'},
+ {moves:15,map:'...#S#............##.....##.o.<.>.......#.......<.>...#...o...#...C.C...............#D#...'},
+ {moves:10,map:'...#S#............#.CC.CC.####...###...<.>.......C............k..........g.....g.#D#...#D#'},
+ {moves:34,map:'#S#...............##.o...##............>.<......v#v...C.......C##C...C##...............#D#'},
+ {moves:14,map:'#S#..................k.........v....###...####<..v..>##..o.o..#................g.......#D#'},
+ {moves:24,map:'...#S#...............###.....CCvCC............Co...oC.###...###.<.....>..........#D#...#D#'},
+ {moves:17,map:'#S#..................v.v...#.<.>.>.#...C#C...C.......C...........#####k........g.......#D#'},
+ {moves:30,map:'...#S#............o...#...o>.v...v.<...o.....C.#####.C...###.....................#D#...#D#'},
  {moves:14,map:'......#S#.........###C.C###.>..v.k<..o.CoC...>...#...<.............#.....g.......#D#......'},
- {moves:12,map:'...#S#............o.C...Cko...###............C.......C##..C..##>..v.v..<.g.....g.#D#...#D#'},
- {moves:21,map:'...#S#..............#####.....v.v...#..CoC..#...........v...v...>..#o.<..........#D#...#D#'},
- {moves:14,map:'...#S#............#o..v...##...>...#...CCC.k....CvC.....<...>..Co#####oC....g.......#D#...'},
+ {moves:14,map:'...#S#............o.C...Cko...###............C.......C##..C..##>..v.v..<.g.....g.#D#...#D#'},
+ {moves:24,map:'...#S#..............#####.....v.v...#..CoC..#...........v...v...>..#o.<..........#D#...#D#'},
+ {moves:13,map:'...#S#............#o..v...##...>...#...CCC.k....CvC.....<...>..Co#####oC....g.......#D#...'},
  {moves:29,map:'...#S#..............v.>.v............ok###.o..C..v..C.#.<...>.#..#####...g.....g.#D#...#D#'},
- {moves:14,map:'...#S#..............<C#C>k.o..v.v..o...###...o..........<...>.....C#C....g.....g.#D#...#D#'},
- {moves:13,map:'...#S#.....................###.f.###................................................#D#...'},
- {moves:16,map:'......#S#...........fff.................#......v...v...............f.............#D#......'},
- {moves:15,map:'#S#................>....f...............###.............f....<.........................#D#'},
- {moves:20,map:'...#S#.............f.....f...#...#...o.....o...#####...............f.............#D#...#D#'},
- {moves:26,map:'...#S#............####f####..........C.....C....f.f...##.###.##.............v....#D#...#D#'},
- {moves:13,map:'...#S#..............o.v.o...<.....>.....f......o...o............f.....f.............#D#...'},
- {moves:11,map:'...#S#.........................................sssss................................#D#...'},
- {moves:19,map:'......#S#....................s......###...###.....s.....>................s.....s.#D#......'},
- {moves:29,map:'#S#.................s...#...####.f.......##....s........f.###...##...s.................#D#'},
- {moves:15,map:'...#S#..............s.f.s..##.....##.o..v..o...##.##............f..s..f..........#D#...#D#'},
- {moves:17,map:'...#S#.....................####-####................................................#D#...'},
- {moves:28,map:'#S#.#........#........#........|........#........#........#........#........#........#.#D#'},
- {moves:32,map:'...#S#.....................###-#####..................##-###-##..................#D#......'},
- {moves:32,map:'...#S#............####L####..........<.....>..........####L####.....................#D#...'},
- {moves:20,map:'...#S#................#....##-###-##....#.....s..#..f.....#........v.............#D#...#D#'},
- {moves:19,map:'...#S#.............o..-..o............v...v............f..o..f...................#D#...#D#'},
- {moves:32,map:'......#S#..................####-####..s...s....f...f........................v....#D#......'},
- {moves:32,map:'#S#.................o...k...........##-##-###...............s..##g###g##............#D#...'},
- {moves:32,map:'...#S#............##-###-##.s..#..s...........f..#..f.###-#-###.............s....#D#...#D#'},
- {moves:29,map:'...#S#.............s.o.o.s.###-#-###.f..k..f...<...>..####g####.o..s..o..........#D#.#.#D#'}];
+ {moves:17,map:'...#S#..............<C#C>k.o..v.v..o...###...o..........<...>.....C#C....g.....g.#D#...#D#'},
+ {moves:9,map:'...#S#.....................###.f.###................................................#D#...'},
+ {moves:12,map:'......#S#...........fff.................#......v...v...............f.............#D#......'},
+ {moves:16,map:'#S#................>....f...............###.............f....<.........................#D#'},
+ {moves:19,map:'...#S#.............f.....f...#...#...o.....o...#####...............f.............#D#...#D#'},
+ {moves:32,map:'...#S#............####f####..........C.....C....f.f...##.###.##.............v....#D#...#D#'},
+ {moves:8,map:'...#S#..............o.v.o...<.....>.....f......o...o............f.....f.............#D#...'},
+ {moves:8,map:'...#S#.........................................sssss................................#D#...'},
+ {moves:18,map:'......#S#....................s......###...###.....s.....>................s.....s.#D#......'},
+ {moves:32,map:'#S#.....................#...####.f.......##....s........f.###...##...s.................#D#'},
+ {moves:22,map:'...#S#..............s.f.s..##.....##.o..v..o...##.##............f..s..f..........#D#...#D#'},
+ {moves:11,map:'...#S#.....................####-####................................................#D#...'},
+ {moves:19,map:'#S#.#........#........#........|........#........#........#........#........#........#.#D#'},
+ {moves:33,map:'...#S#.....................###-#####..................##-###-##..................#D#......'},
+ {moves:28,map:'...#S#............####L####..........<.....>..........####L####.....................#D#...'},
+ {moves:21,map:'...#S#................#....##-###-##....#.....s..#..f.....#........v.............#D#...#D#'},
+ {moves:13,map:'...#S#.............o..-..o............v...v............f..o..f...................#D#...#D#'},
+ {moves:26,map:'......#S#..................####-####..s...s....f...f........................v....#D#......'},
+ {moves:41,map:'#S#.................o...k...........##-##-###...............s..##g###g##............#D#...'},
+ {moves:42,map:'...#S#............##-###-##....#..s...........f..#..f.###-#C###.............s....#D#...#D#'},
+ {moves:33,map:'...#S#.............s.o.o.s.###-#-###.f..k..f...<...>..####g####.o..s..o..........#D#.#.#D#'},
+ {moves:14,map:'...#S#..............................####0####.......................................#D#...'},
+ {moves:28,map:'...#S#.....................###1#3###...........................####2####............#D#...'},
+ {moves:17,map:'...#S#..............v...v....................##0###4##...........................#D#...#D#'},
+ {moves:42,map:'......#S#............o..............###2##1##...............C..#####3###.........#D#......'},
+ {moves:10,map:'...#S#.............1.....2....###......#k#.......3.......................g.....g.#D#...#D#'},
+ {moves:15,map:'#S#....................v...##4###0##...........f...f........................v..........#D#'},
+ {moves:11,map:'...#S#.............s.....s..........##1###3##....................s...s..............#D#...'},
+ {moves:22,map:'...#S#.....................###-#0###..................##2#-####.....................#D#...'},
+ {moves:13,map:'...#S#..............o...o...........##0###1##...#k#........C.............g..2..g.#D#...#D#'},
+ {moves:34,map:'......#S#..........v.............###3####.............####4####...f..............#D#......'},
+ {moves:8,map:'...#S#..............................####d####.......................................#D#...'},
+ {moves:21,map:'#S#........................###d#####..................#####d###........................#D#'},
+ {moves:14,map:'...#S#.....................##d###d##..........o.....o.............###............#D#...#D#'},
+ {moves:11,map:'......#S#.............C....#####d###...........<...>.............v...v...........#D#......'},
+ {moves:22,map:'...#S#.............o.....o..........##d#k#d##...........C...C..####.####.g.....g.#D#...#D#'},
+ {moves:11,map:'......#S#..................###d##d##..........f..f..f..............v.............#D#......'},
+ {moves:36,map:'...#S#.....................##d###2##............s.s............####0####............#D#...'},
+ {moves:34,map:'#S#.................v......####-##d#..............s...##d###0##........................#D#'},
+ {moves:18,map:'...#S#....o.....o..........##1#d#4##...........f.k.f...........###d#d###.g.....g.#D#...#D#'},
+ {moves:16,map:'...#S#..............v.o.v..##d###3##.s.....s.....k....###-#d###.<..f..>..g.....g.#D#...#D#'}];
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('cv'),X=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Every piece is a 3D render packed into img/atlas.webp. Each sprite is 1.2 cells wide, so it can overhang its cell.
-const Q=192,NAMES=["g0","g1","g2","g3","g4","barh","barv","boxed","prism","stone0","stone1","stone2","stone3","ar0","ar1","ar2","ar3","o","C","k","g","dry","bloom","fly","tile0","tile1","tile2","tile3","pit0","pit1","ch0","ch1","ch2","ch3","ch4","ch5","fire","sand0","sand1","flow0","flow1","flow2","petal"],SPY=1152,BIG=307,sheet=new Image(),sea=new Image();
+const Q=192,NAMES=["g0","g1","g2","g3","g4","barh","barv","boxed","prism","stone0","stone1","stone2","stone3","ar0","ar1","ar2","ar3","o","C","k","g","dry","bloom","fly","tile0","tile1","tile2","tile3","pit0","pit1","ch0","ch1","ch2","ch3","ch4","ch5","fire","sand0","sand1","flow0","flow1","flow2","petal","lk0","lk1","lk2","lk3","lk4","dam0","dam1","rub","ham","buc","hour"],SPY=1344,BIG=307,sheet=new Image(),sea=new Image();
 const spr=(c,k,x,y,z)=>{const n=NAMES.indexOf(k);c.drawImage(sheet,n%8*Q,(n/8|0)*Q,Q,Q,x-z*.1,y-z*.1,z*1.2,z*1.2)};
 const icon=(...ks)=>{const c=document.createElement('canvas');c.width=c.height=120;const g=c.getContext('2d');ks.forEach(k=>spr(g,k,10,10,100));return c.toDataURL()};
 const groundIcon=()=>{const c=document.createElement('canvas');c.width=c.height=120;const g=c.getContext('2d');spr(g,'tile0',0,30,60);g.save();g.beginPath();g.rect(60,0,60,60);g.clip();spr(g,'pit0',60,0,60);g.restore();g.drawImage(sea,40,40,56,56,60,60,60,60);g.strokeStyle='#f3cf96';g.lineWidth=3;g.strokeRect(60,1.5,58.5,117);return c.toDataURL()};
@@ -355,6 +395,11 @@ function Sound(ac,out){
       hiss('lowpass',4200,.42,1.5,{a:.004,to:130,q:.6,wet:1});hiss('bandpass',420,.26,1.2,{at:.12,a:.12,to:160,q:.7,wet:1});
       for(let i=0;i<20;i++){const at=.16+Math.random()**1.4*1.1,v=.15*(1.2-at*.7);hiss('bandpass',R(500,2600),v,R(.025,.07),{at,q:2.5,wet:.6});if(i%3===0)tone(R(240,520),v*.6,.06,{at,to:R(140,220),wet:.5})}
       for(let i=0;i<8;i++)tone(R(2600,6200),.02,R(.1,.25),{at:.1+i*.05,wet:1})},
+    unlock(){[0,.07].forEach((t,i)=>{hit(620+i*180,240,.2,.07,{at:t,bright:4200,wet:.4});tone(2300+i*500,.06,.08,{at:t,wet:.6})});[0,4,9].forEach((p,i)=>bell(659*2**(p/12),.09,.13+i*.06,1))},
+    crack(){hit(360,110,.3,.2,{bright:3000,wet:.5});[0,.05,.11].forEach(t=>hiss('bandpass',R(1500,3200),.24,.04,{at:t,a:.001,q:2,wet:.6}));crumble(10,700,2800,.13,.4)},
+    surge(){hit(300,70,.42,.5,{bright:3200,wet:.6});hiss('bandpass',500,.42,.95,{a:.09,to:2600,q:.5,wet:.8});hiss('lowpass',900,.3,1.1,{a:.05,to:260,wet:.6});for(let i=0;i<9;i++){const f=R(380,900);tone(f,.07,.09,{to:f*1.7,at:.1+i*.06,wet:.5})}},
+    ham(){hiss('highpass',2200,.36,.04,{a:.001,wet:.5});hit(480,85,.55,.34,{bright:4600,wet:.6});tone(1240,.06,.3,{wet:.8});crumble(12,600,2800,.16,.4)},
+    pour(){hiss('bandpass',800,.24,.6,{a:.08,to:1900,q:.7,wet:.5});for(let i=0;i<8;i++){const f=R(420,1000);tone(f,.09,.08,{to:f*1.8,at:i*.06,wet:.5})}},
     pot(){[1900,2570,3300,4100].forEach(f=>tone(f*R(.94,1.06),.055,R(.07,.16),{at:R(0,.06)}));crumble(7,1800,4600,.17,.16)},
     stone(){hit(300,90,.32,.22,{bright:2400,wet:.5});hiss('bandpass',1500,.3,.08,{a:.001,q:.7,wet:.6});crumble(14,600,2600,.16,.55)},
     steam(){hiss('highpass',2600,.2,.75,{a:.03,to:5200,wet:.5});hiss('bandpass',900,.16,.35,{to:2400,q:.7});crumble(7,2200,5200,.06,.3)},
@@ -379,9 +424,15 @@ const flow=()=>river&&river(save.sound?.016+Math.min(40,water.size)*.0011:.0001)
 addEventListener('pointerdown',()=>{wake();ac&&ac.state!=='running'&&ac.resume()});addEventListener('keydown',()=>{wake();ac&&ac.state!=='running'&&ac.resume()});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
-let save={open:0,stars:{},sound:true,streak:0,day:null};try{Object.assign(save,JSON.parse(localStorage.getItem('wakeriver2')||'{}'))}catch(e){}
+let save={open:0,stars:{},sound:true,streak:0,day:null,help:null,paid:0,hamDay:null};try{Object.assign(save,JSON.parse(localStorage.getItem('wakeriver2')||'{}'))}catch(e){}
 if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++; // new levels were added after the last one was beaten
 const store=()=>{try{localStorage.setItem('wakeriver2',JSON.stringify(save))}catch(e){}};
+// Helpers: sc second chance, ham hammer, buc bucket. Everyone starts with one of each and earns more by playing.
+const HARD=i=>i%10===4||i%10===8||i===LEVELS.length-1,HMAX=15,sum=()=>Object.values(save.stars).reduce((a,b)=>a+b,0);
+const give=(k,x=1)=>save.help[k]=Math.min(HMAX,save.help[k]+x);
+// One second chance for every ten stars. save.paid counts the tens already rewarded.
+const pay=()=>{const x=Math.floor(sum()/10)-(save.paid||0);if(x<=0)return 0;save.paid+=x;give('sc',x);return x};
+if(!save.help){save.help={sc:1,ham:1,buc:1};save.paid=0;for(const i in save.stars)if(HARD(+i))give('buc');pay();store()}
 let day=null,made=0,longest=0; // day: the date when playing the daily puzzle
 let n=0,L,S,busy=false,run=0,s=40,dpr=1,cur=40,key=false,sel=-1,hintC=[],hintT=0,idle;
 // Game time. It runs slower for a moment when something big happens.
@@ -459,7 +510,7 @@ function paint(real){
   X.setTransform(dpr,0,0,dpr,0,0);X.fillStyle='#1c100a';X.fillRect(0,0,W*s,H*s);
   if(now<shakeT&&!calm)X.translate((Math.random()-.5)*s*.16,(Math.random()-.5)*s*.16);
   if(now<punch&&!calm){const z=1+.035*Math.sin((punch-now)/260*Math.PI);X.translate(W*s/2,H*s/2);X.scale(z,z);X.translate(-W*s/2,-H*s/2)}
-  const low=i=>V.b[i]==='.'&&V.dug[i]||V.b[i]==='S'||V.b[i]==='C'&&V.dug[i];
+  const low=i=>V.b[i]==='.'&&V.dug[i]||V.b[i]==='S'||V.b[i]==='C'&&V.dug[i]||V.b[i]==='F';
   for(let i=0;i<Z;i++)if(low(i)){const[x,y]=xy(i);X.save();X.beginPath();X.rect(x,y,s+.5,s+.5);X.clip();spr(X,'pit'+vary(i)%2,x,y,s);X.restore()}
   // water: twelve rendered frames, played there and back with a soft blend
   const clip=new Path2D();
@@ -486,12 +537,14 @@ function paint(real){
     if(!calm){const t=(now/1000+p.id*1.7)%9;if(t<.5){const e=Math.sin(t*2*Math.PI),cx=x+z*.36,cy=y+z*.32,l=z*.2*e;X.fillStyle='#fff';X.globalAlpha=e;X.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,rr=k%2?l*.14:l;X.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}X.fill();X.globalAlpha=1}}});
   for(let i=0;i<Z;i++){const c=V.b[i],[x,y]=xy(i);if(c==='.'||c==='S')continue;
     if(SIDE[c]){channel(X,c,i,x,y,now);continue}if(c==='f'){spr(X,'fire',x,y,s);continue}if(c==='s'){const t=grown.get(i),f=t===undefined?1:Math.min(1,(now-t)/320),z=s*(.3+.7*f*(2-f));spr(X,'sand'+vary(i)%2,x+(s-z)/2,y+(s-z)/2,z);continue}
-    spr(X,c==='#'?'stone'+vary(i):c in A?'ar'+{'>':0,'v':1,'<':2,'^':3}[c]:c==='D'?(water.has(i)?'bloom':'dry'):c,x,y,s)}
+    spr(X,lock(c)?'lk'+c:c==='d'?'dam0':c==='e'?'dam1':c==='F'?'rub':c==='#'?'stone'+vary(i):c in A?'ar'+{'>':0,'v':1,'<':2,'^':3}[c]:c==='D'?(water.has(i)?'bloom':'dry'):c,x,y,s)}
   for(let i=0;i<Z;i++)if(V.b[i]==='f')flame(X,...xy(i),s,calm?700:now,i);
+  if(aim)for(let i=0;i<Z;i++){const[x,y]=xy(i);if(!canAid(S,aim,i)){X.fillStyle='rgba(20,9,3,.6)';X.fillRect(x,y,s+.5,s+.5)}else if(aim==='buc'){const b=calm?.8:.5+.5*Math.sin(now/260),m=s*.05;X.strokeStyle=`rgba(120,240,255,${.5+.5*b})`;X.lineWidth=s*.07;X.beginPath();X.roundRect(x+m,y+m,s-m*2,s-m*2,s*.12);X.stroke()}}
   if(key){const[x,y]=xy(cur);X.strokeStyle='#7feaf0';X.lineWidth=3;X.beginPath();X.roundRect(x+2,y+2,s-4,s-4,7);X.stroke()}
   const pc=$('sp'),px=pc.getContext('2d'),n0=NAMES.length,k=calm?0:(now/85|0)%6;px.clearRect(0,0,pc.width,pc.height);
   const big=(m)=>{const c=m;px.drawImage(sheet,c*BIG,SPY,BIG,BIG,0,0,pc.width,pc.height)};big(0);big(k%4+1);
   rays=rays.filter(r=>now-r.t<330);rays.forEach(r=>{const f=(now-r.t)/330,[x,y]=xy(r.i),w=s*.55*(1-f);X.globalAlpha=1-f;X.fillStyle='#fff';if(r.s==='h')X.fillRect(0,y+s/2-w/2,W*s,w);else if(r.s==='v')X.fillRect(x+s/2-w/2,0,w,H*s);else{X.beginPath();X.arc(x+s/2,y+s/2,s*(r.s==='b'?6:2)*f,0,7);X.lineWidth=s*.4*(1-f)+1;X.strokeStyle='#fff';X.stroke()}});X.globalAlpha=1;
+  if(tool){const f=Math.min(1,(now-tool.t)/tool.ms),[x,y]=xy(tool.i),z=s*1.7;X.save();if(tool.k==='ham'){X.translate(x+s*1.25,y+s*.95);X.rotate(f<.55?.9*Math.sin(f/.55*Math.PI/2):.9-1.75*((f-.55)/.45)**2);spr(X,'ham',-z*.85,-z*.95,z)}else{X.translate(x+s*.95,y-s*.25);X.rotate(-1.9*f*f*(3-2*f));spr(X,'buc',-z/2,-z/2,z)}X.restore()}
   if(fly){const p=Math.min(1,(now-fly.t)/fly.ms),[x,y]=xy(fly.from),[a,b]=xy(fly.to);X.save();X.translate(x+(a-x)*p+s/2,y+(b-y)*p+s/2);X.rotate({'>':0,'v':1,'<':2,'^':3}[fly.k]*Math.PI/2);{const g=X.createLinearGradient(-s*2.6,0,0,0);g.addColorStop(0,'#ffd87a00');g.addColorStop(1,'#fff0c0dd');X.fillStyle=g;X.beginPath();X.moveTo(-s*2.6,0);X.lineTo(0,-s*.14);X.lineTo(0,s*.14);X.fill()}spr(X,'fly',-s*.6,-s*.6,s*1.2);X.restore()}
   bits=bits.filter(b=>now-b.t<600);bits.forEach(b=>{b.vy+=s*28*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;X.globalAlpha=1-(now-b.t)/600;X.fillStyle=b.c;X.save();X.translate(b.x,b.y);X.rotate(b.t+b.vx*(now-b.t)/900);X.beginPath();X.moveTo(-b.r,-b.r*.6);X.lineTo(b.r*.8,-b.r);X.lineTo(b.r,b.r*.7);X.lineTo(-b.r*.5,b.r);X.fill();X.restore()});X.globalAlpha=1;
   dying=dying.filter(d=>{if(now>=d.t){shatter(d,now);return false}const[x,y]=xy(d.i),f=Math.max(0,1-(d.t-now)/90),z=s*(.95+(calm?0:.2*f));const a=x+(s-z)/2,b=y+(s-z)/2;spr(X,LOOK(d.p),a,b,z);if(MARK[d.p.s])spr(X,MARK[d.p.s],a,b,z);
@@ -509,7 +562,7 @@ function paint(real){
     X.scale(k,k);X.globalAlpha=Math.min(1,3-3*f);X.strokeStyle='#24150d';X.lineWidth=big?s*.17:s*.1;X.strokeText(p.s,0,0);const g=X.createLinearGradient(0,-s*p.z*.45,0,s*p.z*.4);g.addColorStop(0,'#fffbe6');g.addColorStop(.55,p.c||'#ffd76a');g.addColorStop(1,big?'#e58a1c':p.c||'#ffe9b0');X.fillStyle=g;X.fillText(p.s,0,0);X.restore()});X.globalAlpha=1;
 }
 const pop=(i,t,z=.52,ms=900,c)=>pops.push({i,s:t,z,ms,c,t:clk()});
-let heat=0,heatTo=0,flowers=[];
+let heat=0,heatTo=0,flowers=[],aim=null,tool=null;
 // The star bar follows the score as it rolls up.
 let lit=0;const goal=()=>day?(L.goal||[1500,4000,7000]):GOALS[n];
 const starsAt=v=>goal().filter(g=>v>=g).length;
@@ -533,8 +586,8 @@ function chainUp(f,i){const k=f.links,c=$('ch');if(k<2)return;clearTimeout(badge
   if(WORDS[k]){const l=[4,6,9,13].indexOf(k);pop(i??40,WORDS[k],.95+l*.08,1250);punch=clk()+260;play1('cheer',l);slow(.45,420)}}
 const chainOff=()=>{heatTo=0;clearTimeout(badge);badge=setTimeout(()=>$('ch').hidden=true,900)};
 const TIPS=['Swap two gems to match three. Each match digs the ground under it. Dig from the spring down to the plant.','Water sets off arrow traps. The arrow digs everything in its line, up to a stone.','Match four for a striped gem, five for a rainbow gem, or an L or T for a boxed gem.','Powder jars blow up everything around them, even stone.','Match gems next to a clay pot to smash it.','Get water to the wheel and every gate opens.','Two dry plants this time. Both need water.','Swap two special gems together for a huge blast.','One swap that sets off six things earns an extra move.'];
-Object.assign(TIPS,{20:'Fire blocks arrows. Bring water to it and the steam clears the gems above.',21:'Put out the fires to open the way for your arrows.',26:'Sand creeps one tile after every swap, unless you match beside it. It can’t cross water.',27:'Match beside the sand each turn to stop it spreading.',30:'A match beside the channel turns it. Line it up so water can pass.',31:'Turn the channel to carry water through the wall.',33:'This channel bends. Fill it from above, then turn it to pour out below.'});
-const tip=t=>$('tip').textContent=t;
+Object.assign(TIPS,{20:'Fire blocks arrows. Bring water to it and the steam clears the gems above.',21:'Put out the fires to open the way for your arrows.',26:'Sand creeps one tile after every swap, unless you match beside it. It can’t cross water.',27:'Match beside the sand each turn to stop it spreading.',30:'A match beside the channel turns it. Line it up so water can pass.',31:'Turn the channel to carry water through the wall.',40:'A lock opens when you crush a gem of its own colour beside it.',41:'Pick the lock that suits your gems. One open lock is enough.',50:'Match beside the dam to crack it, then again to break it. Water will burst through.',51:'A bursting dam digs four tiles straight ahead.',33:'This channel bends. Fill it from above, then turn it to pour out below.'});
+const BASIC='Dig toward the traps and let the water do the rest.',tip=t=>$('tip').textContent=t;
 const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 const nice=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long'});
 const fresh1=()=>!day&&n===save.open&&!save.stars[n]; // a level never beaten before: only these count for the streak
@@ -543,21 +596,34 @@ function begin(i,st,d){
   run++;busy=false;day=d||null;n=Math.min(i,LEVELS.length-1);L=day?(daySet[day]??=daily(day,LEVELS)):LEVELS[n];$('map').hidden=true;$('menu').hidden=true;
   if(!st){made=0;longest=0;dice.seed=day?L.seed:null}
   let gifts=0;if(st)S=st;else{S=fresh(L);waterRun(S,()=>{});if(fresh1()&&save.streak>0){gifts=Math.min(3,save.streak);gift(S,gifts)}}
-  fly=null;sel=-1;hintT=0;dying=[];shards=[];sparks=[];pops=[];flowers=[];petals=[];heat=heatTo=0;shown=0;turning.clear();grown.clear();mist=[];$('ch').hidden=true;rate=1;slowEnd=0;$('main').classList.remove('green');$('ov').hidden=true;$('bLv').textContent=day?'Daily':'Level '+(n+1);$('bLv').setAttribute('aria-label',(day?'Daily puzzle':'Level '+(n+1))+', open the map');$('sp').style.left=(L.map.indexOf('S')+.5)/W*100+'%';
+  fly=tool=aim=null;sel=-1;hintT=0;dying=[];shards=[];sparks=[];pops=[];flowers=[];petals=[];heat=heatTo=0;shown=0;turning.clear();grown.clear();mist=[];$('ch').hidden=true;rate=1;slowEnd=0;$('main').classList.remove('green');$('ov').hidden=true;$('bLv').textContent=day?'Daily':'Level '+(n+1);$('bLv').setAttribute('aria-label',(day?'Daily puzzle':'Level '+(n+1))+', open the map');$('sp').style.left=(L.map.indexOf('S')+.5)/W*100+'%';
   V={b:S.b.slice(),g:S.g.slice(),dug:S.dug.slice()};pos.clear();S.g.forEach((p,i)=>{if(p&&!st)p.enter=H-(i/W|0)+1});place(S.g,650,!st);
-  water=new Map();S.wet.forEach((w,i)=>w&&water.set(i,{t:0,from:i-W}));shown=S.score;lit=starsAt(shown);hud();starBar(true);tip(day?`Daily puzzle for ${nice(day)}. Everyone gets this same board.`:gifts?`Win streak of ${save.streak}! You start with ${['','a striped gem','a striped and a boxed gem','a striped, a boxed and a rainbow gem'][gifts]}.`:TIPS[n]||'Dig toward the traps and let the water do the rest.');nudge();
+  water=new Map();S.wet.forEach((w,i)=>w&&water.set(i,{t:0,from:i-W}));shown=S.score;lit=starsAt(shown);hud();starBar(true);tip(day?`Daily puzzle for ${nice(day)}. Everyone gets this same board.`:gifts?`Win streak of ${save.streak}! You start with ${['','a striped gem','a striped and a boxed gem','a striped, a boxed and a rainbow gem'][gifts]}.`:TIPS[n]||BASIC);aids();nudge();
   if(won(S))win();else if(S.moves<=0)lose();
 }
+const AID={ham:['Hammer','Tap any tile to crush it.','Solve the daily puzzle to earn a hammer.'],buc:['Bucket','Tap a dark, dry hollow to pour water there.','Beat a hard level, like 5, 9, 15 or 19, to earn a bucket.']};
+function aids(){for(const k of['ham','buc']){const b=$('b_'+k),c=save.help[k];b.hidden=!!day;b.classList.toggle('none',!c);b.classList.toggle('aim',aim===k);b.setAttribute('aria-pressed',aim===k);b.setAttribute('aria-label',`${AID[k][0]}, ${c} left`);b.lastChild.textContent=c;if(!b.firstChild.src)b.firstChild.src=icon(k)}}
+function setAim(k){
+  if(busy||!$('ov').hidden||S.moves<=0)return;sel=-1;hintT=0;
+  if(aim===k||!k){aim=null;tip('Cancelled. You still have it.')}else if(!save.help[k])tip(AID[k][2]);else if(!S.b.some((_,i)=>canAid(S,k,i)))tip('Dig a hollow that is still dry first, then pour water into it.');else{aim=k;clearTimeout(idle);play1('pick');tip(AID[k][1]+' Tap the '+AID[k][0].toLowerCase()+' again to cancel.');cv.focus({preventScroll:true})}
+  aids();if(!aim)nudge()}
+async function useAid(i){
+  const k=aim;if(busy||!k)return;if(!canAid(S,k,i))return tip(k==='ham'?'The hammer can’t break that.':'Pick a dark hollow that has no water yet.');
+  aim=null;busy=true;made++;save.help[k]--;store();aids();clearTimeout(idle);const my=run,F=aid(S,k,i);longest=Math.max(longest,...F.map(f=>f.links||0));tip(TIPS[n]||BASIC);
+  if(await show(F,my))after()}
+// After a swap or a helper: won, lost or carry on.
+function after(){busy=false;hud();if(won(S))win();else if(S.moves<=0)lose();else nudge()}
 const nudge=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!busy&&$('ov').hidden&&$('map').hidden&&$('menu').hidden)hint()},9000)};
-function hint(){const b=best(S);if(b){hintC=b;hintT=clk()+2200}nudge()}
+function hint(){if(aim)return;const b=best(S);if(b){hintC=b;hintT=clk()+2200}nudge()}
 async function show(F,my){
   let step=0,score=F[0]?.score??0;const mid=c=>c[c.length>>1];
   // Gems go one after another, outward from the centre c. at(i) can give each its own moment instead.
   const smash=(f,c=mid(f.dead),at)=>{
     const t=clk(),few=f.dead.length>16,o=f.dead.map(i=>[Math.hypot(i%W-c%W,(i/W|0)-(c/W|0)),i]).sort((a,b)=>a[0]-b[0]),gap=Math.min(28,260/Math.max(1,o.length));let last=0;
     o.forEach(([,i],k)=>{const p=V.g[i];if(!p)return;const w=at?at(i):55+k*gap;last=Math.max(last,w);dying.push({p,i,few,dig:V.b[i]==='.'&&!V.dug[i],t:t+(calm?0:w)})});
-    f.broke.forEach(([i,c])=>burst(i,c==='#'?['#c9b48c','#a08a66','#e6d6b0']:c==='g'||c==='f'?['#4a4038','#8a5a34']:c==='s'?['#dcae68','#b98645','#f1d096']:['#c06a3e','#8a3f22'],9));
-    if(f.broke.some(b=>b[1]==='C'))play1('pot');if(f.broke.some(b=>b[1]==='#'))play1('stone');const sd=f.broke.filter(b=>b[1]==='s');sd.forEach(b=>fog(b[0],4,DUST,.4));if(sd.length)play1('sand');
+    f.broke.forEach(([i,c])=>burst(i,lock(c)?[HUE[+c],'#ffd76a','#c3cad6']:c==='d'||c==='e'?['#8494a4','#5b6b7c','#c5d2de']:c==='#'?['#c9b48c','#a08a66','#e6d6b0']:c==='g'||c==='f'?['#4a4038','#8a5a34']:c==='s'?['#dcae68','#b98645','#f1d096']:['#c06a3e','#8a3f22'],9));
+    if(f.broke.some(b=>b[1]==='C'))play1('pot');const lk=f.broke.filter(b=>lock(b[1])),dm=f.broke.filter(b=>b[1]==='d'||b[1]==='e');
+    if(lk.length){play1('unlock');lk.forEach(b=>{glow(b[0],HUE[+b[1]],1.9,520,1,true);glow(b[0],'#fff',.9,180,.9)})}if(dm.length){play1('crack');shakeT=clk()+120;dm.forEach(b=>fog(b[0],3,DUST,.3))}if(f.broke.some(b=>b[1]==='#'))play1('stone');const sd=f.broke.filter(b=>b[1]==='s');sd.forEach(b=>fog(b[0],4,DUST,.4));if(sd.length)play1('sand');
     f.fx.forEach(x=>{rays.push({...x,t:clk()});glow(x.i,'#ffe7a8',2.4,340,.7)});if(f.fx.length){play1('blast');shakeT=clk()+160}
     return calm?0:last};
   const sync=f=>{V={b:f.b,g:f.g,dug:f.dug}};
@@ -571,6 +637,9 @@ async function show(F,my){
     else if(f.t==='arrow'){const to=f.path[f.path.length-1],len=f.path.length;chainUp(f,f.i);play1('arrow');glow(f.i,'#ffd36a',1.6,300,.9);fly={k:f.k,from:f.i,to,t:clk(),ms:len*38};smash(f,f.i,i=>{const k=f.path.indexOf(i);return k<0?len*38:k*38});play1('clear',f.links-1,Math.min(6,f.dead.length));V={...V,g:f.g};place(f.g,60);await wait(len*38);if(my!==run)return false;fly=null;sync(f);shakeT=clk()+90;if(f.score>score&&!WORDS[f.links])pop(f.path[len>>1],'+'+(f.score-score),.42,750);await wait(140)}
     else if(f.t==='turn'){f.turned.forEach(([i,k])=>turning.set(i,{k,t:clk()}));play1('turn');sync(f);await wait(230)}
     else if(f.t==='steam'){play1('steam');fog(f.i,12);f.path.forEach(i=>fog(i,7,MIST,2));chainUp(f,f.i);await wait(130);if(my!==run)return false;smash(f,f.i);play1('clear',f.links-1,f.dead.length);sync(f);place(f.g,60);await wait(230)}
+    else if(f.t==='surge'){const len=f.path.length;chainUp(f,f.i);play1('surge');shakeT=clk()+260;glow(f.i,'#9ff4ff',2.6,520,1,true);burst(f.i,['#8494a4','#5b6b7c','#c5d2de'],16);splash(f.i,18);f.path.forEach((i,k)=>wait(k*55).then(()=>{if(my===run){splash(i,14);fog(i,4);glow(i,'#7fe9f6',1.4,420,.8)}}));smash(f,f.i,i=>30+55*Math.max(0,f.path.indexOf(i)));if(!WORDS[f.links])pop(f.i,'Dam burst!',.6,1000);if(!WORDS[f.links])slow(.35,200);sync(f);place(f.g,60);await wait(200+len*55)}
+    else if(f.t==='smash'){tool={k:'ham',i:f.i,t:clk(),ms:calm?1:300};await wait(calm?30:290);if(my!==run)return false;play1('ham');shakeT=clk()+190;glow(f.i,'#fff',1.5,160,1);glow(f.i,'#ffc861',2.4,380,.9,true);smash(f,f.i);sync(f);place(f.g,60);play1('clear',0,Math.max(1,f.dead.length));if(f.score>score)pop(f.i,'+'+(f.score-score),.42,750);await wait(170);tool=null}
+    else if(f.t==='pour'){tool={k:'buc',i:f.i,t:clk(),ms:calm?1:420};await wait(calm?30:300);if(my!==run)return false;play1('pour');for(let k=0;k<4;k++)wait(k*60).then(()=>my===run&&splash(f.i,9));await wait(calm?20:170);if(my!==run)return false;water.set(f.i,{t:clk(),from:f.i-W});glow(f.i,'#9ff4ff',1.8,420,.9,true);splash(f.i,16);sync(f);flow();await wait(150);tool=null}
     else if(f.t==='sand'){grown.set(f.i,clk());fog(f.i,5,DUST,.3);play1('sand');sync(f);place(f.g,1);await wait(260)}
     else if(f.t==='boom'){play1('boom');glow(f.i,'#fff',2,120,1);glow(f.i,'#ff9a3a',3.4,520,1,true);shakeT=clk()+340;smash(f,f.i,i=>30+45*Math.hypot(i%W-f.i%W,(i/W|0)-(f.i/W|0)));sync(f);place(f.g,60);if(f.score>score&&!WORDS[f.links])pop(f.i,'+'+(f.score-score),.46,800);burst(f.i,['#ffdf4f','#ff7a3a','#fff'],22);chainUp(f,f.i);if(!WORDS[f.links])slow(.25,130);await wait(280)}
     else if(f.t==='wheel'){play1('wheel');play1('gate');chainUp(f,f.i);glow(f.i,'#ffd36a',1.8,500,.8);await wait(300);if(my!==run)return false;smash(f);sync(f);pop(f.i,'Gates open!');await wait(320)}
@@ -582,16 +651,19 @@ async function show(F,my){
   chainOff();return my===run;
 }
 async function go(a,b){
-  if(busy||!$('ov').hidden||S.moves<=0)return;sel=-1;hintT=0;clearTimeout(idle);
+  if(busy||aim||!$('ov').hidden||S.moves<=0)return;sel=-1;hintT=0;clearTimeout(idle);
   if(!S.g[a]||!S.g[b])return nudge();
   busy=true;const my=run,old=S.g,F=play(S,a,b);if(F){made++;longest=Math.max(longest,...F.map(f=>f.links||0))}
   if(!F){V.g=swap(old,a,b);place(V.g,120);play1('no');await wait(140);if(my!==run)return;V.g=old;place(old,120);await wait(120);if(my===run){busy=false;nudge()}return}
-  if(!await show(F,my))return;busy=false;hud();
-  if(won(S))win();else if(S.moves<=0)lose();else nudge();
+  if(await show(F,my))after();
 }
 // Ground tiles between the river and the driest plant, in a straight walk.
 const gap=()=>Math.max(0,...S.b.map((c,i)=>c==='D'&&!S.wet[i]?Math.min(...S.wet.map((w,j)=>w&&S.b[j]!=='D'?Math.abs(i%W-j%W)+Math.abs((i/W|0)-(j/W|0))-1:99)):0));
-function lose(){play1('lose');const d=gap(),had=fresh1()?save.streak:0;if(had){save.streak=0;store()}card(`<h2>Out of moves</h2><p>${d>0?`The water stopped ${d} ${d===1?'tile':'tiles'} from the plant.`:'The plant is still dry.'} You scored ${S.score}.${had>1?` Your streak of ${had} ends here.`:''}</p><div class="row"><button data-n="${n}">Try again</button><button class="q" data-map>Map</button></div>`)}
+let kept=0;
+function lose(){
+  play1('lose');const d=gap(),had=fresh1()?save.streak:0,can=!day&&!S.chance&&save.help.sc>0;kept=had;if(had){save.streak=0;store()}
+  card(`<h2>Out of moves</h2><p>${d>0?`The water stopped ${d} ${d===1?'tile':'tiles'} from the plant.`:'The plant is still dry.'} You scored ${S.score}.${had>1?(can?` Play on to keep your streak of ${had}.`:` Your streak of ${had} ends here.`):''}</p>${can?`<button class="more" data-more><img src="${icon('hour')}" alt=""><span>Second chance<small>+3 moves, ${save.help.sc} left</small></span></button>`:''}<div class="row"><button ${can?'class="q"':''} data-n="${n}">Try again</button><button class="q" data-map>Map</button></div>${!can&&!day&&!S.chance?'<p class="hintp">Every 10 stars earns a second chance: 3 more moves.</p>':''}`)}
+function more(){save.help.sc--;save.streak=Math.max(save.streak,kept);store();S.chance=true;S.moves+=3;$('ov').hidden=true;busy=false;play1('bonus');pop(40,'+3 moves',.72,1200);if(!calm)$('moves').animate([{scale:1.9,color:'#ffe08a'},{scale:1}],{duration:600});hud();tip('Three more moves. Make them count!');nudge();cv.focus({preventScroll:true})}
 // Winning: light sweeps out from the plant, flowers open across the stones, petals drift over the page.
 let petals=[];
 function celebrate(my){
@@ -615,18 +687,20 @@ async function win(){
   const my=run,left=S.moves,bonus=left?finale(S):null,st=Math.max(1,starsAt(S.score));busy=true;clearTimeout(idle);$('main').classList.add('green');play1('win');celebrate(my);
   const first=fresh1();
   if(first)save.streak++;
-  if(!day){save.open=Math.max(save.open,Math.min(n+1,LEVELS.length-1));save.stars[n]=Math.max(save.stars[n]||0,st)}store();
+  const got=[];if(!day&&HARD(n)&&!save.stars[n]){give('buc');got.push('buc')}
+  if(!day){save.open=Math.max(save.open,Math.min(n+1,LEVELS.length-1));save.stars[n]=Math.max(save.stars[n]||0,st);if(pay())got.push('hour')}store();aids();
   await wait(1500);if(my!==run)return;
   if(left){pop(40,'River bonus!',.85,1200);play1('cheer',2);await wait(700);if(my!==run||!await show(bonus,my))return}
   hud();await wait(500);if(my!==run)return;busy=false;if(day)return dayDone(left);const end=n===LEVELS.length-1;
-  card(`<h2>${end?'The river is awake!':'It’s blooming!'}</h2><div class="stars">${[1,2,3].map(i=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="${i<=st?'#f6c445':'#4d3320'}"/></svg>`).join('')}</div><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare.</p>${first&&!end?`<div class="gift">${GIFTS[Math.min(3,save.streak)]()}<span><b>Win streak ${save.streak}</b><br>Your next level starts with ${save.streak>1?'these':'this'}.</span></div>`:''}<div class="row">${end?'<button data-map>See the river</button>':`<button data-n="${n+1}" ${first?'data-go':''}>Next level</button>`}<button class="q" data-n="${n}">Play again</button></div>`);
+  card(`<h2>${end?'Both rivers are awake!':n===39&&first?'The river is awake!':'It’s blooming!'}</h2><div class="stars">${[1,2,3].map(i=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="${i<=st?'#f6c445':'#4d3320'}"/></svg>`).join('')}</div><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare.${n===39&&first?' A new river waits in the red canyon.':''}</p>${first&&!end?`<div class="gift">${GIFTS[Math.min(3,save.streak)]()}<span><b>Win streak ${save.streak}</b><br>Your next level starts with ${save.streak>1?'these':'this'}.</span></div>`:''}${earned(got)}<div class="row">${end?'<button data-map>See the river</button>':`<button data-n="${n+1}" ${first?'data-go':''}>Next level</button>`}<button class="q" data-n="${n}">Play again</button></div>`);
   const c=$('card').querySelectorAll('.stars svg');[...c].forEach((e,i)=>{if(i<st){if(!calm)e.animate([{scale:0,opacity:0},{scale:1.35,opacity:1,offset:.6},{scale:1,opacity:1}],{duration:380,delay:i*230,fill:'backwards',easing:'ease-out'});setTimeout(()=>{if(my!==run||$('ov').hidden)return;play1('star',i);if(calm)return;const q=e.getBoundingClientRect(),o=$('main').getBoundingClientRect();for(let k=0;k<20;k++){const a=Math.random()*6.28,v=120+Math.random()*300;stars.push({x:q.x-o.x+q.width/2,y:q.y-o.y+q.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:k%3?'#ffd65a':'#fff',t:clk()})}},i*230+150)}});
 }
+const earned=g=>g.length?`<div class="gift">${g.map(k=>`<img src="${icon(k)}" alt="">`).join('')}<span><b>You earned</b><br>${g.map(k=>({buc:'a bucket',ham:'a hammer',hour:'a second chance'})[k]).join(' and ')}</span></div>`:'';
 const GIFTS=[()=>'',()=>`<img src="${icon('g0','barh')}" alt="Striped gem">`,()=>GIFTS[1]()+`<img src="${icon('g3','boxed')}" alt="Boxed gem">`,()=>GIFTS[2]()+`<img src="${icon('prism')}" alt="Rainbow gem">`];
 // ----- daily puzzle
 function dayDone(left){
-  const old=save.day?.d===day?save.day:null,better=!old||S.score>old.score;if(better)save.day={d:day,score:S.score,left,chain:longest};store();const b=save.day;
-  card(`<h2>${better&&old?'New best!':'Daily puzzle solved'}</h2><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare. Longest chain: ${longest}.${better?'':` Your best today is ${b.score}.`}</p><textarea class="share" readonly aria-label="Your result to share">Wake the river, ${nice(b.d)}
+  const old=save.day?.d===day?save.day:null,better=!old||S.score>old.score;if(better)save.day={d:day,score:S.score,left,chain:longest};const got=[];if(save.hamDay!==day){save.hamDay=day;give('ham');got.push('ham')}store();const b=save.day;
+  card(`<h2>${better&&old?'New best!':'Daily puzzle solved'}</h2><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare. Longest chain: ${longest}.${better?'':` Your best today is ${b.score}.`}</p>${earned(got)}<textarea class="share" readonly aria-label="Your result to share">Wake the river, ${nice(b.d)}
 ${b.score} points, ${b.left} ${b.left===1?'move':'moves'} to spare
 Longest chain ×${b.chain}</textarea><div class="row"><button data-copy>Copy result</button><button class="q" data-day>Play again</button><button class="q" data-map>Map</button></div>`);
 }
@@ -636,28 +710,30 @@ const goDay=()=>{const t=today();$('mDay').textContent='Preparing…';setTimeout
 const MW=940,MH=2200,dryM=new Image(),wetM=new Image(),cosA=Math.cos(35*Math.PI/180);
 const track=(()=>{const p=[];for(let k=0;k<=1400;k++){const t=k/1400;p.push([(3.6*Math.sin(Math.PI*7*t)+4.7)*100,(11-(10-20*t)*cosA)*100])}const d=[0];for(let k=1;k<p.length;k++)d.push(d[k-1]+Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]));
   return f=>{const q=f*d[1400];let k=d.findIndex(x=>x>=q);return p[Math.max(0,k)]}})();
+// Two rivers: levels 1 to 40, then the red canyon, whose river bends the other way.
+const RIVERS=[{at:0,n:40,name:'Sandstone river'},{at:40,n:LEVELS.length-40,name:'Red canyon'}],riverOf=i=>i>=40?1:0;let rv=0;
 // Stones sit the same straight-line distance apart, so they never crowd at a bend.
-const STONES=(()=>{const N=LEVELS.length,walk=D=>{const o=[.015];let l=track(.015);for(let f=.015;f<=.995;f+=.001){const p=track(f);if(Math.hypot(p[0]-l[0],p[1]-l[1])>=D){o.push(f);l=p}}return o};let a=40,b=400;for(let k=0;k<14;k++){const m=(a+b)/2;walk(m).length>=N?a=m:b=m}return walk(a).slice(0,N)})();
-const spotOf=i=>track(STONES[i]);
-const reach=q=>{const p=Math.max(0,Math.min(STONES.length-1,q-.45)),i=p|0;return STONES[i]+((STONES[i+1]??1)-STONES[i])*(p-i)};
-let mask,maskTo=0,flowRun=0;
+RIVERS.forEach((R,k)=>{const N=R.n,tr=R.tr=f=>{const p=track(f);return k?[MW-p[0],p[1]]:p},walk=D=>{const o=[.015];let l=tr(.015);for(let f=.015;f<=.995;f+=.001){const p=tr(f);if(Math.hypot(p[0]-l[0],p[1]-l[1])>=D){o.push(f);l=p}}return o};let a=40,b=400;for(let k=0;k<14;k++){const m=(a+b)/2;walk(m).length>=N?a=m:b=m}R.st=walk(a).slice(0,N);R.dry=k?new Image():dryM;R.wet=k?new Image():wetM});
+const spotOf=i=>{const R=RIVERS[riverOf(i)];return R.tr(R.st[i-R.at])};
+const reach=(q,st=RIVERS[rv].st)=>{const p=Math.max(0,Math.min(st.length-1,q-.45)),i=p|0;return st[i]+((st[i+1]??1)-st[i])*(p-i)};
+let mask,maskTo=0,maskRv=0,flowRun=0;
 function mapDraw(to){ // to: how many levels the river has passed, may be a fraction
-  const c=$('mc'),x=c.getContext('2d');if(c.width!==MW){c.width=MW;c.height=MH}if(!dryM.naturalWidth)return;
-  if(!mask||to<maskTo){mask=document.createElement('canvas');mask.width=MW/4;mask.height=MH/4;maskTo=0}
-  const m=mask.getContext('2d'),N=LEVELS.length,all=to>=N;
-  if(all){m.fillStyle='#fff';m.fillRect(0,0,MW,MH)}else if(to>0)for(let q=maskTo;;q=Math.min(to,q+.2)){const[a,b]=track(reach(q));const g=m.createRadialGradient(a/4,b/4,14,a/4,b/4,48);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');m.fillStyle=g;m.fillRect(a/4-50,b/4-50,100,100);if(q>=to)break}
+  const c=$('mc'),x=c.getContext('2d'),R=RIVERS[rv],dryM=R.dry,wetM=R.wet;to=Math.max(0,Math.min(R.n,to-R.at));if(c.width!==MW){c.width=MW;c.height=MH}if(!dryM.naturalWidth){x.clearRect(0,0,MW,MH);return}
+  if(!mask||to<maskTo||maskRv!==rv){maskRv=rv;mask=document.createElement('canvas');mask.width=MW/4;mask.height=MH/4;maskTo=0}
+  const m=mask.getContext('2d'),N=R.n,all=to>=N;
+  if(all){m.fillStyle='#fff';m.fillRect(0,0,MW,MH)}else if(to>0)for(let q=maskTo;;q=Math.min(to,q+.2)){const[a,b]=R.tr(reach(q));const g=m.createRadialGradient(a/4,b/4,14,a/4,b/4,48);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');m.fillStyle=g;m.fillRect(a/4-50,b/4-50,100,100);if(q>=to)break}
   if(to>0){const g=m.createRadialGradient(MW/8,26,20,MW/8,26,110);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');m.fillStyle=g;m.fillRect(0,0,MW/4,140)}
   maskTo=to;x.globalCompositeOperation='source-over';x.clearRect(0,0,MW,MH);
   if(to>0&&wetM.naturalWidth){x.drawImage(mask,0,0,MW,MH);x.globalCompositeOperation='source-in';x.drawImage(wetM,0,0,MW,MH);x.globalCompositeOperation='destination-over'}
   x.drawImage(dryM,0,0,MW,MH);x.globalCompositeOperation='source-over';
 }
-const loadMap=()=>{if(dryM.src)return;const re=()=>{mask=null;$('map').hidden||mapDraw(beaten());$('menu').hidden||menuFill()};dryM.onload=re;wetM.onload=re;dryM.src='img/map-dry.jpg';wetM.src='img/map-green.jpg'};
+const loadMap=k=>{const re=()=>{mask=null;$('map').hidden||mapDraw(beaten());$('menu').hidden||menuFill()};[0,1].forEach(q=>{const R=RIVERS[q];if(R.dry.src||q!==k&&q!==riverOf(save.open))return;R.dry.onload=R.wet.onload=re;const f=q?'img/map2-':'img/map-';R.dry.src=f+'dry.jpg';R.wet.src=f+'green.jpg'})};
 const beaten=()=>save.stars[LEVELS.length-1]?LEVELS.length:save.open;
-function openMap(from){
-  clearTimeout(idle);loadMap();$('ov').hidden=true;$('map').hidden=false;const N=LEVELS.length,to=beaten(),f=++flowRun;
+function openMap(from,see1){
+  clearTimeout(idle);aim=null;aids();rv=see1??riverOf(from??save.open);loadMap(rv);const R=RIVERS[rv];$('mT').innerHTML=RIVERS.map((r,k)=>`<button class="${k===rv?'':'q'}" data-rv="${k}" aria-pressed="${k===rv}">${r.name}<small>${r.at+1} to ${r.at+r.n}</small></button>`).join('');$('ov').hidden=true;$('map').hidden=false;const N=LEVELS.length,to=beaten(),f=++flowRun;
   $('mCount').textContent=to>=N?'The river is awake':`River: ${to} of ${N}`;$('mSub').textContent=save.streak>0&&to<N?`Win streak ${save.streak}`:save.day?.d===today()?`Daily best ${save.day.score}`:`${Object.values(save.stars).reduce((a,b)=>a+b,0)} of ${N*3} stars`;
-  $('mN').innerHTML=LEVELS.map((_,i)=>{const[x,y]=spotOf(i),st=save.stars[i]||0,lock=i>save.open;return`<button class="nd ${i===save.open&&!st?'now':''}" style="left:${x/MW*100}%;top:${y/MH*100}%" data-n="${i}" ${lock?'disabled':''} aria-label="Level ${i+1}${lock?', locked':st?`, ${st} of 3 stars`:', next'}">${i+1}<small>${'★'.repeat(st)}</small></button>`}).join('');
-  const sc=$('mScroll'),see=()=>{const y=spotOf(Math.min(save.open,N-1))[1]/MH*$('mBox').offsetHeight;sc.scrollTop=y-sc.clientHeight/2};
+  $('mN').innerHTML=LEVELS.slice(R.at,R.at+R.n).map((_,k)=>{const i=k+R.at,[x,y]=spotOf(i),st=save.stars[i]||0,lock=i>save.open;return `<button class="nd ${i===save.open&&!st?'now':''} ${HARD(i)?'hard':''}" style="left:${x/MW*100}%;top:${y/MH*100}%" data-n="${i}" ${lock?'disabled':''} aria-label="Level ${i+1}${HARD(i)?', hard':''}${lock?', locked':st?`, ${st} of 3 stars`:', next'}">${i+1}<small>${'★'.repeat(st)}</small></button>`}).join('');
+  const sc=$('mScroll'),see=()=>{const y=spotOf(Math.max(R.at,Math.min(from??save.open,R.at+R.n-1)))[1]/MH*$('mBox').offsetHeight;sc.scrollTop=y-sc.clientHeight/2};
   if(from===undefined){mapDraw(to);see();$('mN').querySelector('.now')?.focus({preventScroll:true});return}
   // The river runs on to the next stone, then the level starts.
   mapDraw(from);see();const t0=performance.now(),ms=calm?1:1500;play1('water',6,4);play1('bonus');
@@ -669,34 +745,34 @@ function menuFill(){
   const going=made>0&&S.moves>0&&!won(S),N=LEVELS.length,st=Object.values(save.stars).reduce((a,b)=>a+b,0);
   $('mPlay').textContent=going?(day?'Continue daily':`Continue level ${n+1}`):`Play level ${save.open+1}`;$('mSnd').textContent=save.sound?'Sound on':'Sound off';
   $('mStat').textContent=st?`${st} of ${N*3} stars${save.streak>1?`, win streak ${save.streak}`:''}`:'';
-  if(dryM.naturalWidth&&wetM.naturalWidth){mapDraw(beaten());const c=$('mm');c.width=MW;c.height=MH;c.getContext('2d').drawImage($('mc'),0,0);c.classList.add('on')}
+  rv=riverOf(save.open);const R=RIVERS[rv];if(R.dry.naturalWidth&&R.wet.naturalWidth){mapDraw(beaten());const c=$('mm');c.width=MW;c.height=MH;c.getContext('2d').drawImage($('mc'),0,0);c.classList.add('on')}
 }
-function openMenu(){clearTimeout(idle);loadMap();$('ov').hidden=true;$('map').hidden=true;$('menu').hidden=false;menuFill()}
-$('bMenu').onclick=openMenu;
+function openMenu(){clearTimeout(idle);aim=null;aids();loadMap();$('ov').hidden=true;$('map').hidden=true;$('menu').hidden=false;menuFill()}
+$('bMenu').onclick=openMenu;$('b_ham').onclick=()=>setAim('ham');$('b_buc').onclick=()=>setAim('buc');
 $('mPlay').onclick=()=>{if(made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge()}else begin(save.open);cv.focus({preventScroll:true})};
 $('mDaily').onclick=()=>{if(day&&made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge();return}const f=()=>{$('mDaily').textContent='Preparing…';setTimeout(()=>{begin(save.open,null,today());$('mDaily').textContent='Daily puzzle'},30)};atRisk()?leave(f):f()};
 // ----- backup code: levels, stars and streak packed into letters, with a check so typing slips are caught.
-// Bytes: version, open level, streak, stars (four levels a byte), two check bytes. Letters leave out I, L, O and U.
+// Bytes: version, open level, streak, helpers (two bytes, from version 2 on), stars (four levels a byte), two check bytes. Letters leave out I, L, O and U.
 const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const check=b=>{let a=7,c=3;for(const x of b){a=(a*31+x)%251;c=(c+a*7+x)%241}return[a,c]};
 function toCode(v){
-  const b=[1,v.open,Math.min(255,v.streak)];for(let i=0;i<=v.open;i+=4){let q=0;for(let j=0;j<4;j++)q|=(v.stars[i+j]||0)<<j*2;b.push(q)}b.push(...check(b));
+  const h=v.help,b=[2,v.open,Math.min(255,v.streak),h.sc<<4|h.ham,h.buc];for(let i=0;i<=v.open;i+=4){let q=0;for(let j=0;j<4;j++)q|=(v.stars[i+j]||0)<<j*2;b.push(q)}b.push(...check(b));
   let o='',a=0,k=0;for(const x of b){a=a<<8|x;k+=8;while(k>=5){k-=5;o+=ABC[a>>k&31]}a&=(1<<k)-1}if(k)o+=ABC[a<<5-k&31];
   return'WAKE-'+o.match(/.{1,4}/g).join('-');
 }
 function fromCode(t){
   t=t.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^WAKE/,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   const b=[];let a=0,k=0;for(const c of t){const x=ABC.indexOf(c);if(x<0)return null;a=a<<5|x;k+=5;if(k>=8){k-=8;b.push(a>>k&255);a&=(1<<k)-1}}
-  if(a||k>4||b.length<6||b[0]!==1)return null;const c=b.splice(-2),d=check(b),open=b[1];if(c[0]!==d[0]||c[1]!==d[1]||open>=LEVELS.length||b.length!==3+(open>>2)+1)return null;
-  const stars={};for(let i=0;i<=open;i++){const q=b[3+(i>>2)]>>i%4*2&3;if(q)stars[i]=q}return{open,streak:b[2],stars};
+  if(a||k>4||b.length<6||b[0]!==1&&b[0]!==2)return null;const c=b.splice(-2),d=check(b),open=b[1],at=b[0]===2?5:3;if(c[0]!==d[0]||c[1]!==d[1]||open>=LEVELS.length||b.length!==at+(open>>2)+1)return null;
+  const stars={};for(let i=0;i<=open;i++){const q=b[at+(i>>2)]>>i%4*2&3;if(q)stars[i]=q}return{open,streak:b[2],stars,help:at===5?{sc:b[3]>>4,ham:b[3]&15,buc:Math.min(15,b[4])}:null};
 }
 const going=()=>made>0&&S.moves>0&&!won(S);
-function backup(){card(`<h2>Backup code</h2><p>This code holds your levels, stars and win streak. Keep it somewhere safe, like a message to yourself.</p><textarea class="share code" readonly rows="2" aria-label="Your backup code">${toCode(save)}</textarea><div class="row"><button data-copy>Copy code</button></div>
+function backup(){card(`<h2>Backup code</h2><p>This code holds your levels, stars, win streak and helpers. Keep it somewhere safe, like a message to yourself.</p><textarea class="share code" readonly rows="2" aria-label="Your backup code">${toCode(save)}</textarea><div class="row"><button data-copy>Copy code</button></div>
 <label for="bIn">Have a code already?</label><textarea class="code" id="bIn" rows="2" placeholder="Paste it here" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea><p id="bMsg" role="status"></p><div class="row"><button data-restore>Restore</button><button class="q" data-x>Close</button></div>`)}
 // Restoring only ever adds: the better result of each level is kept.
 function restore(){
   const t=$('bIn').value,v=fromCode(t),say=m=>$('bMsg').textContent=m;if(!t.trim())return say('Paste your code first.');if(!v)return say('That code isn’t right. Check that you copied all of it.');
-  const old=toCode(save);save.open=Math.max(save.open,v.open);save.streak=Math.max(save.streak,v.streak);for(const i in v.stars)save.stars[i]=Math.max(save.stars[i]||0,v.stars[i]);if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++;
+  const old=toCode(save);save.open=Math.max(save.open,v.open);save.streak=Math.max(save.streak,v.streak);for(const i in v.stars){if(!v.help&&HARD(+i)&&!save.stars[i])give('buc');save.stars[i]=Math.max(save.stars[i]||0,v.stars[i])}if(v.help){for(const k in v.help)save.help[k]=Math.max(save.help[k],v.help[k]);save.paid=Math.max(save.paid,Math.floor(sum()/10))}else pay();if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++;
   if(toCode(save)===old)return say('You already have everything in this code.');
   store();if(!going())begin(save.open);openMenu();const c=Object.values(save.stars).reduce((a,b)=>a+b,0);play1('star',2);card(`<h2>Welcome back!</h2><p>You have ${c} ${c===1?'star':'stars'}, and level ${save.open+1} is ready to play.</p><div class="row"><button data-x>Continue</button></div>`);
 }
@@ -704,28 +780,28 @@ $('mBack').onclick=backup;
 $('mMap').onclick=()=>openMap();$('mRules').onclick=()=>$('bHelp').click();$('mSnd').onclick=()=>{$('bSnd').click();menuFill()};
 // True when leaving now would end a win streak.
 const atRisk=()=>made>0&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0;
-$('mX').onclick=closeMap;$('mDay').onclick=()=>atRisk()?leave(goDay):goDay();$('mScroll').onclick=e=>{const b=e.target.closest('.nd');if(!b)return;flowRun++;const i=+b.dataset.n;
+$('mX').onclick=closeMap;$('mDay').onclick=()=>atRisk()?leave(goDay):goDay();$('mT').onclick=e=>{const b=e.target.closest('button');if(b){flowRun++;openMap(undefined,+b.dataset.rv)}};$('mScroll').onclick=e=>{const b=e.target.closest('.nd');if(!b)return;flowRun++;const i=+b.dataset.n;
   if(made&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0)return leave(()=>begin(i));begin(i)};
 // Leaving a new level part way ends a streak, so ask first.
 let then=null;const leave=f=>{then=f;card(`<h2>Leave this level?</h2><p>You’ll lose your win streak of ${save.streak}.</p><div class="row"><button data-x>Keep playing</button><button class="q" data-leave>Leave</button></div>`)};
 function card(h){clearTimeout(idle);$('card').innerHTML=h;$('ov').hidden=false;$('card').focus()}
 $('bRe').onclick=()=>{const f=()=>begin(n,null,day);made&&S.moves>0&&!won(S)&&fresh1()&&save.streak>0?leave(f):f()};$('bHint').onclick=()=>{if(!busy&&$('ov').hidden)hint()};
-$('bHelp').onclick=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
+$('bHelp').onclick=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('lk0'),'Crush a gem beside a lock of the same colour to open it.'],[icon('dam1'),'Match beside a dam twice to break it. Water then bursts through and digs four tiles ahead.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.'],[icon('hour'),'Second chance: 3 more moves when you run out, once per level. Every 10 stars earns one.'],[icon('ham'),'Hammer: crush any one tile without using a move. Your first daily puzzle win each day earns one.'],[icon('buc'),'Bucket: pour water on a dry hollow without using a move. Beating a hard level for the first time earns one.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
 $('bLv').onclick=()=>openMap();
-$('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('restore'in d)return restore();if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
+$('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('restore'in d)return restore();if('more'in d)return more();if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
   if('go'in d)return openMap(n);d.n?begin(+d.n,null,day&&S.moves<=0&&!won(S)?day:null):shut();cv.focus({preventScroll:true})};
 const shut=()=>{$('ov').hidden=true;if(!$('menu').hidden)return;$('map').hidden=true;if(!busy&&(won(S)||S.moves<=0))begin(n,null,day);else nudge()};
 const snd=()=>$('bSnd').textContent=save.sound?'Sound':'Muted';snd();$('bSnd').onclick=()=>{save.sound=!save.sound;store();snd();wake();flow();play1('pick')};
 const cell=e=>{const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);return x<0||y<0||x>=W||y>=H?-1:y*W+x};
 let drag=null;
 cv.onpointerdown=e=>{key=false;const i=cell(e);if(busy||i<0)return;drag={i,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
-cv.onpointermove=e=>{if(!drag)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.hypot(x,y)<s*.35)return;const i=drag.i,j=i+(Math.abs(x)>Math.abs(y)?Math.sign(x):W*Math.sign(y));drag=null;if(NB[i].includes(j))go(i,j)};
-cv.onpointerup=()=>{if(!drag)return;const i=drag.i;drag=null;if(busy)return;if(sel>=0&&NB[sel].includes(i))go(sel,i);else if(!S.g[i]){sel=-1;if(trap(S.b[i]))tip('You can’t set that off yourself. It needs water.');else if(SIDE[S.b[i]])tip('Make a match beside the channel to turn it.');else if(S.b[i]==='s')tip('Make a match beside the sand to clear it.');else if(S.b[i]==='f')tip('Bring water to the fire to put it out.')}else{sel=sel===i?-1:i;if(sel>=0)play1('pick')}};
+cv.onpointermove=e=>{if(!drag||aim)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.hypot(x,y)<s*.35)return;const i=drag.i,j=i+(Math.abs(x)>Math.abs(y)?Math.sign(x):W*Math.sign(y));drag=null;if(NB[i].includes(j))go(i,j)};
+cv.onpointerup=e=>{if(!drag)return;const i=drag.i;drag=null;if(busy)return;if(aim)return cell(e)===i&&useAid(i);if(sel>=0&&NB[sel].includes(i))go(sel,i);else if(!S.g[i]){sel=-1;if(trap(S.b[i]))tip('You can’t set that off yourself. It needs water.');else if(SIDE[S.b[i]])tip('Make a match beside the channel to turn it.');else if(S.b[i]==='s')tip('Make a match beside the sand to clear it.');else if(S.b[i]==='f')tip('Bring water to the fire to put it out.');else if(lock(S.b[i]))tip(`Crush a ${['red','yellow','violet','green','white'][S.b[i]]} gem beside this lock to open it.`);else if('de'.includes(S.b[i]))tip('Match beside the dam twice to break it.');else if(S.b[i]==='F')tip('The dam is broken. Bring water and it will burst through.')}else{sel=sel===i?-1:i;if(sel>=0)play1('pick')}};
 cv.onpointercancel=()=>drag=null;
-cv.onkeydown=e=>{const d={ArrowDown:W,ArrowUp:-W,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d&&e.key!==' '&&e.key!=='Enter')return;e.preventDefault();key=true;
+cv.onkeydown=e=>{const d={ArrowDown:W,ArrowUp:-W,ArrowLeft:-1,ArrowRight:1}[e.key];if(!d&&e.key!==' '&&e.key!=='Enter')return;e.preventDefault();key=true;if(!d&&aim)return useAid(cur);
   if(d){if(NB[cur].includes(cur+d)){const a=cur;cur+=d;if(sel===a)go(a,cur)}}else if(!busy)sel=sel===cur||!S.g[cur]?-1:cur;
-  const g=V.g[cur],c=V.b[cur];cv.setAttribute('aria-label',`${g?(g.s==='b'?'rainbow gem':['red','yellow','violet','green','white'][g.k]+({h:' striped',v:' striped',w:' boxed'}[g.s]||'')):{'#':'stone','<':'arrow left','>':'arrow right','^':'arrow up',v:'arrow down',o:'powder jar',k:'water wheel',g:'gate',C:'clay pot',f:'fire',s:'sand','-':'channel, left to right','|':'channel, top to bottom',L:'channel, top to right',r:'channel, right to bottom',7:'channel, bottom to left',J:'channel, left to top',D:'plant',S:'spring'}[c]||'empty'}, row ${(cur/W|0)+1}, column ${cur%W+1}`)};
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('ov').hidden)shut();else if(!$('map').hidden)closeMap()});
+  const g=V.g[cur],c=V.b[cur];cv.setAttribute('aria-label',`${g?(g.s==='b'?'rainbow gem':['red','yellow','violet','green','white'][g.k]+({h:' striped',v:' striped',w:' boxed'}[g.s]||'')):{'#':'stone','<':'arrow left','>':'arrow right','^':'arrow up',v:'arrow down',o:'powder jar',k:'water wheel',g:'gate',C:'clay pot',f:'fire',s:'sand',0:'red lock',1:'yellow lock',2:'violet lock',3:'green lock',4:'white lock',d:'dam',e:'cracked dam',F:'broken dam','-':'channel, left to right','|':'channel, top to bottom',L:'channel, top to right',r:'channel, right to bottom',7:'channel, bottom to left',J:'channel, left to top',D:'plant',S:'spring'}[c]||'empty'}, row ${(cur/W|0)+1}, column ${cur%W+1}`)};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(aim)return setAim(null);if(!$('ov').hidden)shut();else if(!$('map').hidden)closeMap()});
 const start=d=>{size();if(d?.S2){uid=Math.max(uid,d.uid);made=d.made||0;longest=d.longest||0;dice.seed=d.seed??null;begin(d.n,d.S2,d.day)}else{begin(save.open);openMenu()}requestAnimationFrame(paint)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S?{n,S2:S,uid,busy,day,made,longest,seed:dice.seed}:{});
 // Show the board once the pictures are in; the green ruins follow quietly.
