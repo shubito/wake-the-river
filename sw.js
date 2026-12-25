@@ -1,6 +1,6 @@
 // Keeps a copy of the game so it opens without internet.
 // Online, the newest files always win, so updates arrive as usual.
-const CACHE='wake-the-river-3';
+const CACHE='wake-the-river-4';
 const FILES=['./','manifest.webmanifest','icons/icon-192.png',...['atlas.webp','water.webp','sand-far.jpg','sand-near.jpg','green-far.jpg','green-near.jpg','map-dry.jpg','map-green.jpg','map2-dry.jpg','map2-green.jpg',...['panel','green','gold','wood','rgreen','rgold','rwood','rred','point','wheel'].map(f=>'ui/'+f+'.webp')].map(f=>'img/'+f)];
 const FONTS=['https://fonts.googleapis.com','https://fonts.gstatic.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));

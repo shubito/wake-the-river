@@ -147,7 +147,7 @@ button.more{--b:url(img/ui/green.webp);color:#fff;text-shadow:0 2px 0 #05401f;bo
 <img class="wall far" src="img/sand-far.jpg" alt=""><img class="wall near" src="img/sand-near.jpg" alt=""><img class="wall far wet" id="gf" alt=""><img class="wall near wet" id="gn" alt="">
 <canvas id="cv" tabindex="0" role="application" aria-label="Temple floor. Arrow keys move the marker, space picks up a gem, then an arrow swaps it."></canvas><canvas id="sp" aria-hidden="true"></canvas><div id="ch" aria-hidden="true" hidden></div></div>
 <p id="tip" role="status"></p>
-<div class="tray"><button class="rd aid" id="b_ham"><img alt=""><i>0</i></button><button class="rd aid" id="bHint" aria-label="Hint"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></button><button class="rd aid" id="b_buc"><img alt=""><i>0</i></button></div>
+<div class="tray"><button class="rd aid" id="b_ham"><img alt=""><i>0</i></button><button class="rd aid" id="bHint" aria-label="Hint"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></button></div>
 </div>
 <section id="map" aria-label="Map of the river" hidden><div class="mbar"><div><b id="mCount"></b><span id="mSub"></span></div><button id="mDay">Daily puzzle</button><button class="rd" id="mX" aria-label="Close the map"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="tabs" id="mT"></div>
 <div id="mScroll"><div id="mBox"><canvas id="mc" aria-hidden="true"></canvas><div id="mN"></div></div></div></section>
@@ -285,11 +285,11 @@ function play(s,a,b,peek){
   if(!peek)unstick(s,snap);
   return F;
 }
-// Helpers cost no move. The hammer crushes any one tile; the bucket pours water on a tile that is already dug.
-const canAid=(s,k,i)=>k==='ham'?s.b[i]==='.'||'C#gfsde01234'.includes(s.b[i]):s.b[i]==='.'&&s.dug[i]&&!s.wet[i];
+// The hammer costs no move and crushes any one tile.
+const canAid=(s,k,i)=>s.b[i]==='.'||'C#gfsde01234'.includes(s.b[i]);
 function aid(s,k,i){
   if(!canAid(s,k,i))return null;let links=0;const F=[],snap=(t,o)=>{if(LINK.includes(t))links++;F.push({t,b:s.b.slice(),g:s.g.slice(),dug:s.dug.slice(),score:s.score,moves:s.moves,links,...o})};
-  s.g=s.g.slice();if(k==='ham'){const r=crush(s,[i],true);s.score+=r.dead.length*30;snap('smash',{i,...r})}else{s.wet[i]=true;snap('pour',{i,dead:[],broke:[],fx:[]})}
+  s.g=s.g.slice();{const r=crush(s,[i],true);s.score+=r.dead.length*30;snap('smash',{i,...r})}
   water(s,snap);fall(s);snap('fall');settle(s,snap,[]);
   if(links>2)s.score+=links*links*10;if(links>=CHAIN){s.moves++;snap('bonus')}unstick(s,snap);return F;
 }
@@ -460,7 +460,6 @@ function Sound(ac,out){
     crack(){hit(360,110,.3,.2,{bright:3000,wet:.5});[0,.05,.11].forEach(t=>hiss('bandpass',R(1500,3200),.24,.04,{at:t,a:.001,q:2,wet:.6}));crumble(10,700,2800,.13,.4)},
     surge(){hit(300,70,.42,.5,{bright:3200,wet:.6});hiss('bandpass',500,.42,.95,{a:.09,to:2600,q:.5,wet:.8});hiss('lowpass',900,.3,1.1,{a:.05,to:260,wet:.6});for(let i=0;i<9;i++){const f=R(380,900);tone(f,.07,.09,{to:f*1.7,at:.1+i*.06,wet:.5})}},
     ham(){hiss('highpass',2200,.36,.04,{a:.001,wet:.5});hit(480,85,.55,.34,{bright:4600,wet:.6});tone(1240,.06,.3,{wet:.8});crumble(12,600,2800,.16,.4)},
-    pour(){hiss('bandpass',800,.24,.6,{a:.08,to:1900,q:.7,wet:.5});for(let i=0;i<8;i++){const f=R(420,1000);tone(f,.09,.08,{to:f*1.8,at:i*.06,wet:.5})}},
     tick(v){tone(1250+v*500,.13,.035,{to:700,wet:.15,type:'triangle'});hiss('bandpass',3200,.12,.02,{q:2,wet:.1})},
     pot(){[1900,2570,3300,4100].forEach(f=>tone(f*R(.94,1.06),.055,R(.07,.16),{at:R(0,.06)}));crumble(7,1800,4600,.17,.16)},
     stone(){hit(300,90,.32,.22,{bright:2400,wet:.5});hiss('bandpass',1500,.3,.08,{a:.001,q:.7,wet:.6});crumble(14,600,2600,.16,.55)},
@@ -489,12 +488,14 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 let save={open:0,stars:{},sound:true,streak:0,day:null,help:null,paid:0,hamDay:null,spin:null,boost:[]};try{Object.assign(save,JSON.parse(localStorage.getItem('wakeriver2')||'{}'))}catch(e){}
 if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++; // new levels were added after the last one was beaten
 const store=()=>{try{localStorage.setItem('wakeriver2',JSON.stringify(save))}catch(e){}};
-// Helpers: sc second chance, ham hammer, buc bucket. Everyone starts with one of each and earns more by playing.
+// Helpers: sc second chance, ham hammer. Everyone starts with one of each and earns more by playing.
 const HARD=i=>i%10===4||i%10===8||i===LEVELS.length-1,HMAX=15,sum=()=>Object.values(save.stars).reduce((a,b)=>a+b,0);
 const give=(k,x=1)=>save.help[k]=Math.min(HMAX,save.help[k]+x);
 // One second chance for every ten stars. save.paid counts the tens already rewarded.
 const pay=()=>{const x=Math.floor(sum()/10)-(save.paid||0);if(x<=0)return 0;save.paid+=x;give('sc',x);return x};
-if(!save.help){save.help={sc:1,ham:1,buc:1};save.paid=0;for(const i in save.stars)if(HARD(+i))give('buc');pay();store()}
+if(!save.help){save.help={sc:1,ham:1};save.paid=0;for(const i in save.stars)if(HARD(+i))give('ham');pay();store()}
+// The bucket was taken out of the game. Any left over become hammers.
+if('buc'in save.help){give('ham',save.help.buc);delete save.help.buc;store()}
 let boosted=false;const spend=()=>{if(boosted){boosted=false;save.boost=[];store()}};
 let day=null,made=0,longest=0; // day: the date when playing the daily puzzle
 let n=0,L,S,busy=false,run=0,s=40,dpr=1,cur=40,key=false,sel=-1,hintC=[],hintT=0,idle;
@@ -602,12 +603,12 @@ function paint(real){
     if(SIDE[c]){channel(X,c,i,x,y,now);continue}if(c==='f'){spr(X,'fire',x,y,s);continue}if(c==='s'){const t=grown.get(i),f=t===undefined?1:Math.min(1,(now-t)/320),z=s*(.3+.7*f*(2-f));spr(X,'sand'+vary(i)%2,x+(s-z)/2,y+(s-z)/2,z);continue}
     spr(X,lock(c)?'lk'+c:c==='d'?'dam0':c==='e'?'dam1':c==='F'?'rub':c==='#'?'stone'+vary(i):c in A?'ar'+{'>':0,'v':1,'<':2,'^':3}[c]:c==='D'?(water.has(i)?'bloom':'dry'):c,x,y,s)}
   for(let i=0;i<Z;i++)if(V.b[i]==='f')flame(X,...xy(i),s,calm?700:now,i);
-  if(aim)for(let i=0;i<Z;i++){const[x,y]=xy(i);if(!canAid(S,aim,i)){X.fillStyle='rgba(20,9,3,.6)';X.fillRect(x,y,s+.5,s+.5)}else if(aim==='buc'){const b=calm?.8:.5+.5*Math.sin(now/260),m=s*.05;X.strokeStyle=`rgba(120,240,255,${.5+.5*b})`;X.lineWidth=s*.07;X.beginPath();X.roundRect(x+m,y+m,s-m*2,s-m*2,s*.12);X.stroke()}}
+  if(aim)for(let i=0;i<Z;i++){const[x,y]=xy(i);if(!canAid(S,aim,i)){X.fillStyle='rgba(20,9,3,.6)';X.fillRect(x,y,s+.5,s+.5)}}
   if(key){const[x,y]=xy(cur);X.strokeStyle='#7feaf0';X.lineWidth=3;X.beginPath();X.roundRect(x+2,y+2,s-4,s-4,7);X.stroke()}
   const pc=$('sp'),px=pc.getContext('2d'),n0=NAMES.length,k=calm?0:(now/85|0)%6;px.clearRect(0,0,pc.width,pc.height);
   const big=(m)=>{const c=m;px.drawImage(sheet,c*BIG,SPY,BIG,BIG,0,0,pc.width,pc.height)};big(0);big(k%4+1);
   rays=rays.filter(r=>now-r.t<330);rays.forEach(r=>{const f=(now-r.t)/330,[x,y]=xy(r.i),w=s*.55*(1-f);X.globalAlpha=1-f;X.fillStyle='#fff';if(r.s==='h')X.fillRect(0,y+s/2-w/2,W*s,w);else if(r.s==='v')X.fillRect(x+s/2-w/2,0,w,H*s);else{X.beginPath();X.arc(x+s/2,y+s/2,s*(r.s==='b'?6:2)*f,0,7);X.lineWidth=s*.4*(1-f)+1;X.strokeStyle='#fff';X.stroke()}});X.globalAlpha=1;
-  if(tool){const f=Math.min(1,(now-tool.t)/tool.ms),[x,y]=xy(tool.i),z=s*1.7;X.save();if(tool.k==='ham'){X.translate(x+s*1.25,y+s*.95);X.rotate(f<.55?.9*Math.sin(f/.55*Math.PI/2):.9-1.75*((f-.55)/.45)**2);spr(X,'ham',-z*.85,-z*.95,z)}else{X.translate(x+s*.95,y-s*.25);X.rotate(-1.9*f*f*(3-2*f));spr(X,'buc',-z/2,-z/2,z)}X.restore()}
+  if(tool){const f=Math.min(1,(now-tool.t)/tool.ms),[x,y]=xy(tool.i),z=s*1.7;X.save();X.translate(x+s*1.25,y+s*.95);X.rotate(f<.55?.9*Math.sin(f/.55*Math.PI/2):.9-1.75*((f-.55)/.45)**2);spr(X,'ham',-z*.85,-z*.95,z);X.restore()}
   if(fly){const p=Math.min(1,(now-fly.t)/fly.ms),[x,y]=xy(fly.from),[a,b]=xy(fly.to);X.save();X.translate(x+(a-x)*p+s/2,y+(b-y)*p+s/2);X.rotate({'>':0,'v':1,'<':2,'^':3}[fly.k]*Math.PI/2);{const g=X.createLinearGradient(-s*2.6,0,0,0);g.addColorStop(0,'#ffd87a00');g.addColorStop(1,'#fff0c0dd');X.fillStyle=g;X.beginPath();X.moveTo(-s*2.6,0);X.lineTo(0,-s*.14);X.lineTo(0,s*.14);X.fill()}spr(X,'fly',-s*.6,-s*.6,s*1.2);X.restore()}
   bits=bits.filter(b=>now-b.t<600);bits.forEach(b=>{b.vy+=s*28*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;X.globalAlpha=1-(now-b.t)/600;X.fillStyle=b.c;X.save();X.translate(b.x,b.y);X.rotate(b.t+b.vx*(now-b.t)/900);X.beginPath();X.moveTo(-b.r,-b.r*.6);X.lineTo(b.r*.8,-b.r);X.lineTo(b.r,b.r*.7);X.lineTo(-b.r*.5,b.r);X.fill();X.restore()});X.globalAlpha=1;
   dying=dying.filter(d=>{if(now>=d.t){shatter(d,now);return false}const[x,y]=xy(d.i),f=Math.max(0,1-(d.t-now)/90),z=s*(.95+(calm?0:.2*f));const a=x+(s-z)/2,b=y+(s-z)/2;spr(X,LOOK(d.p),a,b,z);if(MARK[d.p.s])spr(X,MARK[d.p.s],a,b,z);
@@ -666,14 +667,14 @@ function begin(i,st,d){
   water=new Map();S.wet.forEach((w,i)=>w&&water.set(i,{t:0,from:i-W}));shown=S.score;lit=starsAt(shown);hud();starBar(true);tip(day?`Daily puzzle for ${nice(day)}. Everyone gets this same board.`:boosted?`From the lucky wheel: ${boostText()}.`:gifts?`Win streak of ${save.streak}! You start with ${['','a striped gem','a striped and a boxed gem','a striped, a boxed and a rainbow gem'][gifts]}.`:TIPS[n]||BASIC);aids();nudge();
   if(won(S))win();else if(S.moves<=0)lose();
 }
-const AID={ham:['Hammer','Tap any tile to crush it.','Solve the daily puzzle to earn a hammer.'],buc:['Bucket','Tap a dark, dry hollow to pour water there.','Beat a hard level, like 5, 9, 15 or 19, to earn a bucket.']};
-function aids(){for(const k of['ham','buc']){const b=$('b_'+k),c=save.help[k];b.hidden=!!day;b.classList.toggle('none',!c);b.classList.toggle('aim',aim===k);b.setAttribute('aria-pressed',aim===k);b.setAttribute('aria-label',`${AID[k][0]}, ${c} left`);b.lastChild.textContent=c;if(!b.firstChild.src)b.firstChild.src=icon(k)}}
+const AID={ham:['Hammer','Tap any tile to crush it.','Win the daily puzzle, or beat a hard level like 5, 9 or 15, to earn a hammer.']};
+function aids(){for(const k of['ham']){const b=$('b_'+k),c=save.help[k];b.hidden=!!day;b.classList.toggle('none',!c);b.classList.toggle('aim',aim===k);b.setAttribute('aria-pressed',aim===k);b.setAttribute('aria-label',`${AID[k][0]}, ${c} left`);b.lastChild.textContent=c;if(!b.firstChild.src)b.firstChild.src=icon(k)}}
 function setAim(k){
   if(busy||!$('ov').hidden||S.moves<=0)return;sel=-1;hintT=0;
-  if(aim===k||!k){aim=null;tip('Cancelled. You still have it.')}else if(!save.help[k])tip(AID[k][2]);else if(!S.b.some((_,i)=>canAid(S,k,i)))tip('Dig a hollow that is still dry first, then pour water into it.');else{aim=k;clearTimeout(idle);play1('pick');tip(AID[k][1]+' Tap the '+AID[k][0].toLowerCase()+' again to cancel.');cv.focus({preventScroll:true})}
+  if(aim===k||!k){aim=null;tip('Cancelled. You still have it.')}else if(!save.help[k])tip(AID[k][2]);else{aim=k;clearTimeout(idle);play1('pick');tip(AID[k][1]+' Tap the '+AID[k][0].toLowerCase()+' again to cancel.');cv.focus({preventScroll:true})}
   aids();if(!aim)nudge()}
 async function useAid(i){
-  const k=aim;if(busy||!k)return;if(!canAid(S,k,i))return tip(k==='ham'?'The hammer can’t break that.':'Pick a dark hollow that has no water yet.');
+  const k=aim;if(busy||!k)return;if(!canAid(S,k,i))return tip('The hammer can’t break that.');
   aim=null;busy=true;made++;spend();save.help[k]--;store();aids();clearTimeout(idle);const my=run,F=aid(S,k,i);longest=Math.max(longest,...F.map(f=>f.links||0));tip(TIPS[n]||BASIC);
   if(await show(F,my))after()}
 // After a swap or a helper: won, lost or carry on.
@@ -704,7 +705,6 @@ async function show(F,my){
     else if(f.t==='steam'){play1('steam');fog(f.i,12);f.path.forEach(i=>fog(i,7,MIST,2));chainUp(f,f.i);await wait(130);if(my!==run)return false;smash(f,f.i);play1('clear',f.links-1,f.dead.length);sync(f);place(f.g,60);await wait(230)}
     else if(f.t==='surge'){const len=f.path.length;chainUp(f,f.i);play1('surge');shakeT=clk()+260;glow(f.i,'#9ff4ff',2.6,520,1,true);burst(f.i,['#8494a4','#5b6b7c','#c5d2de'],16);splash(f.i,18);f.path.forEach((i,k)=>wait(k*55).then(()=>{if(my===run){splash(i,14);fog(i,4);glow(i,'#7fe9f6',1.4,420,.8)}}));smash(f,f.i,i=>30+55*Math.max(0,f.path.indexOf(i)));if(!WORDS[f.links])pop(f.i,'Dam burst!',.6,1000);if(!WORDS[f.links])slow(.35,200);sync(f);place(f.g,60);await wait(200+len*55)}
     else if(f.t==='smash'){tool={k:'ham',i:f.i,t:clk(),ms:calm?1:300};await wait(calm?30:290);if(my!==run)return false;play1('ham');shakeT=clk()+190;glow(f.i,'#fff',1.5,160,1);glow(f.i,'#ffc861',2.4,380,.9,true);smash(f,f.i);sync(f);place(f.g,60);play1('clear',0,Math.max(1,f.dead.length));if(f.score>score)pop(f.i,'+'+(f.score-score),.42,750);await wait(170);tool=null}
-    else if(f.t==='pour'){tool={k:'buc',i:f.i,t:clk(),ms:calm?1:420};await wait(calm?30:300);if(my!==run)return false;play1('pour');for(let k=0;k<4;k++)wait(k*60).then(()=>my===run&&splash(f.i,9));await wait(calm?20:170);if(my!==run)return false;water.set(f.i,{t:clk(),from:f.i-W});glow(f.i,'#9ff4ff',1.8,420,.9,true);splash(f.i,16);sync(f);flow();await wait(150);tool=null}
     else if(f.t==='sand'){grown.set(f.i,clk());fog(f.i,5,DUST,.3);play1('sand');sync(f);place(f.g,1);await wait(260)}
     else if(f.t==='boom'){play1('boom');glow(f.i,'#fff',2,120,1);glow(f.i,'#ff9a3a',3.4,520,1,true);shakeT=clk()+340;smash(f,f.i,i=>30+45*Math.hypot(i%W-f.i%W,(i/W|0)-(f.i/W|0)));sync(f);place(f.g,60);if(f.score>score&&!WORDS[f.links])pop(f.i,'+'+(f.score-score),.46,800);burst(f.i,['#ffdf4f','#ff7a3a','#fff'],22);chainUp(f,f.i);if(!WORDS[f.links])slow(.25,130);await wait(280)}
     else if(f.t==='wheel'){play1('wheel');play1('gate');chainUp(f,f.i);glow(f.i,'#ffd36a',1.8,500,.8);await wait(300);if(my!==run)return false;smash(f);sync(f);pop(f.i,'Gates open!');await wait(320)}
@@ -752,7 +752,7 @@ async function win(){
   const my=run,left=S.moves,bonus=left?finale(S):null,st=Math.max(1,starsAt(S.score));busy=true;clearTimeout(idle);$('main').classList.add('green');play1('win');celebrate(my);
   const first=fresh1();
   if(first)save.streak++;
-  const got=[];if(!day&&HARD(n)&&!save.stars[n]){give('buc');got.push('buc')}
+  const got=[];if(!day&&HARD(n)&&!save.stars[n]){give('ham');got.push('ham')}
   if(!day){save.open=Math.max(save.open,Math.min(n+1,LEVELS.length-1));save.stars[n]=Math.max(save.stars[n]||0,st);if(pay())got.push('hour')}store();aids();
   await wait(1500);if(my!==run)return;
   if(left){pop(40,'River bonus!',.85,1200);play1('cheer',2);await wait(700);if(my!==run||!await show(bonus,my))return}
@@ -760,7 +760,7 @@ async function win(){
   card(`<h2>${end?'Both rivers are awake!':n===39&&first?'The river is awake!':'It’s blooming!'}</h2><div class="stars">${[1,2,3].map(i=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z" fill="${i<=st?'#f6c445':'#4d3320'}"/></svg>`).join('')}</div><p>${S.score} points, with ${left} ${left===1?'move':'moves'} to spare.${n===39&&first?' A new river waits in the red canyon.':''}</p>${first&&!end?`<div class="gift">${GIFTS[Math.min(3,save.streak)]()}<span><b>Win streak ${save.streak}</b><br>Your next level starts with ${save.streak>1?'these':'this'}.</span></div>`:''}${earned(got)}<div class="row">${end?'<button class="go" data-map>See the river</button>':`<button class="go" data-n="${n+1}" ${first?'data-go':''}>Next level</button>`}<button class="q" data-n="${n}">Play again</button></div>`);
   const c=$('card').querySelectorAll('.stars svg');[...c].forEach((e,i)=>{if(i<st){if(!calm)e.animate([{scale:0,opacity:0},{scale:1.35,opacity:1,offset:.6},{scale:1,opacity:1}],{duration:380,delay:i*230,fill:'backwards',easing:'ease-out'});setTimeout(()=>{if(my!==run||$('ov').hidden)return;play1('star',i);if(calm)return;const q=e.getBoundingClientRect(),o=$('main').getBoundingClientRect();for(let k=0;k<20;k++){const a=Math.random()*6.28,v=120+Math.random()*300;stars.push({x:q.x-o.x+q.width/2,y:q.y-o.y+q.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:k%3?'#ffd65a':'#fff',t:clk()})}},i*230+150)}});
 }
-const earned=g=>g.length?`<div class="gift">${g.map(k=>`<img src="${icon(k)}" alt="">`).join('')}<span><b>You earned</b><br>${g.map(k=>({buc:'a bucket',ham:'a hammer',hour:'a second chance'})[k]).join(' and ')}</span></div>`:'';
+const earned=g=>g.length?`<div class="gift">${g.map(k=>`<img src="${icon(k)}" alt="">`).join('')}<span><b>You earned</b><br>${g.map(k=>({ham:'a hammer',hour:'a second chance'})[k]).join(' and ')}</span></div>`:'';
 const GIFTS=[()=>'',()=>`<img src="${icon('g0','barh')}" alt="Striped gem">`,()=>GIFTS[1]()+`<img src="${icon('g3','boxed')}" alt="Boxed gem">`,()=>GIFTS[2]()+`<img src="${icon('prism')}" alt="Rainbow gem">`];
 // ----- daily puzzle
 function dayDone(left){
@@ -775,17 +775,17 @@ const goDay=()=>{const t=today();$('mDay').textContent='Preparing…';setTimeout
 const WHEEL=[
   {n:'Hammer',t:'a hammer',ic:['ham'],f:()=>give('ham')},
   {n:'+3 moves',t:'3 extra moves',ic:'+3',b:'m'},
-  {n:'Bucket',t:'a bucket',ic:['buc'],f:()=>give('buc')},
+  {n:'Gem pair',t:'a striped and a boxed gem',ic:'pair',b:'hw'},
   {n:'Rainbow',t:'a rainbow gem',ic:['prism'],b:'b'},
   {n:'Chance',t:'a second chance',ic:['hour'],f:()=>give('sc')},
   {n:'Striped ×2',t:'two striped gems',ic:['g0','barh'],b:'hv'},
   {n:'Boxed',t:'a boxed gem',ic:['g3','boxed'],b:'w'},
-  {n:'Treasure',t:'a hammer, a bucket and a second chance',ic:'all',f:()=>['ham','buc','sc'].forEach(k=>give(k))}];
+  {n:'Treasure',t:'a hammer and a second chance',ic:'all',f:()=>['ham','sc'].forEach(k=>give(k))}];
 const spinsLeft=()=>save.spin?.d===today()?Math.max(0,2-save.spin.n):2;
-const boostText=()=>{const c={};save.boost.forEach(k=>c[k]=(c[k]||0)+1);const o=[],q=(k,a,b)=>c[k]&&o.push(c[k]>1?c[k]+' '+b:a);if(c.m)o.push(3*c.m+' extra moves');q('b','a rainbow gem','rainbow gems');q('w','a boxed gem','boxed gems');const st=(c.h||0)+(c.v||0);if(st)o.push(st+' striped gems');return o.join(o.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')};
+const boostText=()=>{const c={};save.boost.forEach(k=>c[k]=(c[k]||0)+1);const o=[],q=(k,a,b)=>c[k]&&o.push(c[k]>1?c[k]+' '+b:a);if(c.m)o.push(3*c.m+' extra moves');q('b','a rainbow gem','rainbow gems');q('w','a boxed gem','boxed gems');const st=(c.h||0)+(c.v||0);if(st)o.push(st>1?st+' striped gems':'a striped gem');return o.join(o.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1')};
 function prizeIcon(p){
   if(Array.isArray(p.ic))return icon(...p.ic);const c=document.createElement('canvas');c.width=c.height=120;const g=c.getContext('2d');
-  if(p.ic==='all'){spr(g,'ham',-2,2,72);spr(g,'buc',50,0,70);spr(g,'hour',26,44,70)}else{g.font='900 74px Cinzel,serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=13;g.strokeStyle='#5a2a05';g.strokeText(p.ic,60,64);const q=g.createLinearGradient(0,24,0,100);q.addColorStop(0,'#fffbe0');q.addColorStop(.6,'#ffd257');q.addColorStop(1,'#e9921f');g.fillStyle=q;g.fillText(p.ic,60,64)}
+  if(p.ic==='all'){spr(g,'ham',0,8,80);spr(g,'hour',50,30,76)}else if(p.ic==='pair'){spr(g,'g0',2,2,70);spr(g,'barh',2,2,70);spr(g,'g3',48,46,70);spr(g,'boxed',48,46,70)}else{g.font='900 74px Cinzel,serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=13;g.strokeStyle='#5a2a05';g.strokeText(p.ic,60,64);const q=g.createLinearGradient(0,24,0,100);q.addColorStop(0,'#fffbe0');q.addColorStop(.6,'#ffd257');q.addColorStop(1,'#e9921f');g.fillStyle=q;g.fillText(p.ic,60,64)}
   return c.toDataURL()}
 let turnA=0,spinning=false;
 function wheelFill(msg){const k=spinsLeft();$('wGo').disabled=!k||spinning;$('wGo').textContent=k?'Spin':'Come back tomorrow';$('wTip').textContent=msg||(k?k===1?'1 free spin left today. Every slice wins.':'2 free spins today. Every slice wins.':'You’ve used both of today’s spins.')}
@@ -840,7 +840,7 @@ function menuFill(){
   const going=made>0&&S.moves>0&&!won(S),N=LEVELS.length,st=Object.values(save.stars).reduce((a,b)=>a+b,0);
   $('mPlay').textContent=going?(day?'Continue daily':`Continue level ${n+1}`):`Play level ${save.open+1}`;if(!$('tDay').src)$('tDay').src=icon('prism');
   $('sDay').textContent=save.day?.d===today()?`Best ${save.day.score}`:'New today';$('sMap').textContent=`${beaten()} of ${N}`;const sp=spinsLeft();$('sWheel').textContent=sp?sp===1?'1 free spin':sp+' free spins':'Back tomorrow';$('nWheel').hidden=!sp;$('nWheel').textContent=sp;
-  $('stock').innerHTML=[['ham','ham','hammers'],['buc','buc','buckets'],['sc','hour','second chances']].map(([k,i,t])=>`<span><img src="${icon(i)}" alt="${t}">${save.help[k]}</span>`).join('');
+  $('stock').innerHTML=[['ham','ham','hammers'],['sc','hour','second chances']].map(([k,i,t])=>`<span><img src="${icon(i)}" alt="${t}">${save.help[k]}</span>`).join('');
   $('mStat').textContent=st?`★ ${st} of ${N*3}${save.streak>1?` · Win streak ${save.streak}`:''}`:'';
   rv=riverOf(save.open);const R=RIVERS[rv];if(R.dry.naturalWidth&&R.wet.naturalWidth){mapDraw(beaten());const c=$('mm');c.width=MW;c.height=MH;c.getContext('2d').drawImage($('mc'),0,0);c.classList.add('on')}
 }
@@ -849,7 +849,7 @@ function openMenu(){clearTimeout(idle);aim=null;aids();loadMap();$('ov').hidden=
 const restart=()=>{const f=()=>begin(n,null,day);atRisk()?leave(f):f()},snd1=()=>{save.sound=!save.sound;store();snd();wake();flow();play1('pick')};
 const svg=k=>`<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 function pause(){if(!$('ov').hidden)return;if(aim){aim=null;aids()}card(`<h2>${day?'Daily puzzle':'Level '+(n+1)}</h2><p>${!day&&save.stars[n]?`Your best: ${save.stars[n]} of 3 stars.`:day?nice(day):HARD(n)?'A hard one. Take your time.':'Bring the water to every plant.'}</p><div class="list"><button class="go" data-x>Resume</button><button data-again>${svg('again')}Restart</button><div class="two"><button class="q" data-map>${svg('map')}Map</button><button class="q" data-rules>${svg('book')}Rules</button><button class="q" data-snd>${svg(save.sound?'on':'off')}${save.sound?'Sound on':'Sound off'}</button><button class="q" data-home>${svg('home')}Menu</button></div></div>`)}
-$('bMenu').onclick=pause;$('b_ham').onclick=()=>setAim('ham');$('b_buc').onclick=()=>setAim('buc');
+$('bMenu').onclick=pause;$('b_ham').onclick=()=>setAim('ham');
 $('mPlay').onclick=()=>{if(made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge()}else begin(save.open);cv.focus({preventScroll:true})};
 $('mDaily').onclick=()=>{if(day&&made>0&&S.moves>0&&!won(S)){$('menu').hidden=true;nudge();return}const f=()=>{$('sDay').textContent='Preparing…';setTimeout(()=>{begin(save.open,null,today());0},30)};atRisk()?leave(f):f()};
 // ----- backup code: levels, stars and streak packed into letters, with a check so typing slips are caught.
@@ -857,7 +857,7 @@ $('mDaily').onclick=()=>{if(day&&made>0&&S.moves>0&&!won(S)){$('menu').hidden=tr
 const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const check=b=>{let a=7,c=3;for(const x of b){a=(a*31+x)%251;c=(c+a*7+x)%241}return[a,c]};
 function toCode(v){
-  const h=v.help,b=[2,v.open,Math.min(255,v.streak),h.sc<<4|h.ham,h.buc];for(let i=0;i<=v.open;i+=4){let q=0;for(let j=0;j<4;j++)q|=(v.stars[i+j]||0)<<j*2;b.push(q)}b.push(...check(b));
+  const h=v.help,b=[2,v.open,Math.min(255,v.streak),h.sc<<4|h.ham,0];for(let i=0;i<=v.open;i+=4){let q=0;for(let j=0;j<4;j++)q|=(v.stars[i+j]||0)<<j*2;b.push(q)}b.push(...check(b));
   let o='',a=0,k=0;for(const x of b){a=a<<8|x;k+=8;while(k>=5){k-=5;o+=ABC[a>>k&31]}a&=(1<<k)-1}if(k)o+=ABC[a<<5-k&31];
   return'WAKE-'+o.match(/.{1,4}/g).join('-');
 }
@@ -865,7 +865,7 @@ function fromCode(t){
   t=t.toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^WAKE/,'').replace(/O/g,'0').replace(/[IL]/g,'1');
   const b=[];let a=0,k=0;for(const c of t){const x=ABC.indexOf(c);if(x<0)return null;a=a<<5|x;k+=5;if(k>=8){k-=8;b.push(a>>k&255);a&=(1<<k)-1}}
   if(a||k>4||b.length<6||b[0]!==1&&b[0]!==2)return null;const c=b.splice(-2),d=check(b),open=b[1],at=b[0]===2?5:3;if(c[0]!==d[0]||c[1]!==d[1]||open>=LEVELS.length||b.length!==at+(open>>2)+1)return null;
-  const stars={};for(let i=0;i<=open;i++){const q=b[at+(i>>2)]>>i%4*2&3;if(q)stars[i]=q}return{open,streak:b[2],stars,help:at===5?{sc:b[3]>>4,ham:b[3]&15,buc:Math.min(15,b[4])}:null};
+  const stars={};for(let i=0;i<=open;i++){const q=b[at+(i>>2)]>>i%4*2&3;if(q)stars[i]=q}return{open,streak:b[2],stars,help:at===5?{sc:b[3]>>4,ham:Math.min(15,(b[3]&15)+b[4])}:null};
 }
 const going=()=>made>0&&S.moves>0&&!won(S);
 function backup(){card(`<h2>Backup code</h2><p>This code holds your levels, stars, win streak and helpers. Keep it somewhere safe, like a message to yourself.</p><textarea class="share code" readonly rows="2" aria-label="Your backup code">${toCode(save)}</textarea><div class="row"><button data-copy>Copy code</button></div>
@@ -873,7 +873,7 @@ function backup(){card(`<h2>Backup code</h2><p>This code holds your levels, star
 // Restoring only ever adds: the better result of each level is kept.
 function restore(){
   const t=$('bIn').value,v=fromCode(t),say=m=>$('bMsg').textContent=m;if(!t.trim())return say('Paste your code first.');if(!v)return say('That code isn’t right. Check that you copied all of it.');
-  const old=toCode(save);save.open=Math.max(save.open,v.open);save.streak=Math.max(save.streak,v.streak);for(const i in v.stars){if(!v.help&&HARD(+i)&&!save.stars[i])give('buc');save.stars[i]=Math.max(save.stars[i]||0,v.stars[i])}if(v.help){for(const k in v.help)save.help[k]=Math.max(save.help[k],v.help[k]);save.paid=Math.max(save.paid,Math.floor(sum()/10))}else pay();if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++;
+  const old=toCode(save);save.open=Math.max(save.open,v.open);save.streak=Math.max(save.streak,v.streak);for(const i in v.stars){if(!v.help&&HARD(+i)&&!save.stars[i])give('ham');save.stars[i]=Math.max(save.stars[i]||0,v.stars[i])}if(v.help){for(const k in v.help)save.help[k]=Math.max(save.help[k],v.help[k]);save.paid=Math.max(save.paid,Math.floor(sum()/10))}else pay();if(save.stars[save.open]&&save.open<LEVELS.length-1)save.open++;
   if(toCode(save)===old)return say('You already have everything in this code.');
   store();if(!going())begin(save.open);openMenu();const c=Object.values(save.stars).reduce((a,b)=>a+b,0);play1('star',2);card(`<h2>Welcome back!</h2><p>You have ${c} ${c===1?'star':'stars'}, and level ${save.open+1} is ready to play.</p><div class="row"><button class="go" data-x>Continue</button></div>`);
 }
@@ -887,7 +887,7 @@ $('mX').onclick=closeMap;$('mDay').onclick=()=>atRisk()?leave(goDay):goDay();$('
 let then=null;const leave=f=>{then=f;card(`<h2>Leave this level?</h2><p>You’ll lose your win streak of ${save.streak}.</p><div class="row"><button class="go" data-x>Keep playing</button><button class="q" data-leave>Leave</button></div>`)};
 function card(h){clearTimeout(idle);$('card').innerHTML=h;$('ov').hidden=false;$('card').focus()}
 $('bHint').onclick=()=>{if(!busy&&$('ov').hidden)hint()};
-const rules=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('lk0'),'Crush a gem beside a lock of the same colour to open it.'],[icon('dam1'),'Match beside a dam twice to break it. Water then bursts through and digs four tiles ahead.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.'],[icon('hour'),'Second chance: 3 more moves when you run out, once per level. Every 10 stars earns one.'],[icon('ham'),'Hammer: crush any one tile without using a move. Your first daily puzzle win each day earns one.'],[icon('buc'),'Bucket: pour water on a dry hollow without using a move. Beating a hard level for the first time earns one.'],['img/ui/wheel.webp','Lucky wheel: two free spins a day. All eight slices are equally likely, and every one wins.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
+const rules=()=>card(`<h2>How to play</h2><ul>${[[icon('dry'),'Swap gems to match three. Matches dig the ground, and water flows wherever you’ve dug. Bring it to the plant.'],[groundIcon(),'Light ground isn’t dug yet. Dark hollows are dug but dry. Crush a tile with a gold ring to join a hollow to the water.'],[icon('ar0'),'Water fires arrow traps, which dig a whole line and set off other traps.'],[icon('o'),'Wet powder jars blast everything around them, even stone.'],[icon('k'),'A wet water wheel opens every gate.'],[icon('C'),'Match beside a clay pot to smash it.'],[fireIcon(),'Water puts out fire, and the steam clears the gems above.'],[icon('sand0'),'Sand spreads after each swap unless you match beside it. Water stops it.'],[icon('ch2'),'Match beside a channel to turn it.'],[icon('lk0'),'Crush a gem beside a lock of the same colour to open it.'],[icon('dam1'),'Match beside a dam twice to break it. Water then bursts through and digs four tiles ahead.'],[icon('g0','barh'),'Match 4: clears a line.'],[icon('g3','boxed'),'Match an L or T: blasts the gems around it.'],[icon('prism'),'Match 5: swap it with a gem to clear that colour.'],[icon('ar1'),`Set off ${CHAIN} matches and traps with one swap to earn an extra move.`],[icon('g3','barv'),'Win new levels in a row to start the next one with free special gems.'],[starIcon,'Score fills the star bar. Unused moves turn into a river bonus when you win.'],[icon('hour'),'Second chance: 3 more moves when you run out, once per level. Every 10 stars earns one.'],[icon('ham'),'Hammer: crush any one tile without using a move. Your first daily puzzle win each day earns one, and so does each hard level the first time you beat it.'],['img/ui/wheel.webp','Lucky wheel: two free spins a day. All eight slices are equally likely, and every one wins.']].map(([k,t])=>`<li><img src="${k}" alt=""><span>${t}</span></li>`).join('')}</ul><button data-x>Close</button>`);
 $('bLv').onclick=()=>openMap();
 $('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('copy'in d)return copy(b);if('restore'in d)return restore();if('more'in d)return more();if('again'in d){$('ov').hidden=true;return restart()}if('rules'in d)return rules();if('home'in d)return openMenu();if('snd'in d){snd1();$('ov').hidden=true;return pause()}if('spin'in d){$('ov').hidden=true;return spin()}if('wdone'in d){$('ov').hidden=true;return closeWheel()}if('map'in d)return openMap();if('day'in d)return begin(save.open,null,day);if('leave'in d){save.streak=0;store();$('ov').hidden=true;return then()}
   if('go'in d)return openMap(n);d.n?begin(+d.n,null,day&&S.moves<=0&&!won(S)?day:null):shut();cv.focus({preventScroll:true})};
